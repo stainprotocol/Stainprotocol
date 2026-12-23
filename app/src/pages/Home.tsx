@@ -1,0 +1,83 @@
+import { Link } from 'react-router-dom'
+import { CountUp, HeroStain, Ticker, Words } from '../components/Motion'
+import { TokenIcon } from '../components/TokenIcon'
+import { IS_LIVE, TOKENS } from '../config'
+import { fmtCompactUsd, fmtPct, fmtPrice, fmtUsd } from '../lib/format'
+import { useProtocol } from '../lib/protocol'
+import { useTvl } from '../lib/tvl'
+import { FaqList } from './Faq'
+
+export function Home() {
+  const { markets, prices, vaults } = useProtocol()
+  const { tvl, supplied, borrowed, collateral, ready } = useTvl()
+  const bestApy = Math.max(0, ...vaults.map((v) => v.apy), ...markets.map((m) => m.supplyApy))
+
+  return (
+    <>
+      <section className="hero wrap">
+        <div className="hero-copy">
+          <h1 className="serif hero-title"><Words text="Borrow against crypto and stocks on Ink" /></h1>
+          <p className="lead">Post ETH, kBTC, kHYPE, tokenized S&P 500 or tokenized NVIDIA and draw USDT0. Lenders supply the USDT0 and earn the interest.</p>
+          <div className="row gap mt">
+            <Link to="/borrow" className="btn btn-dark">See markets</Link>
+            <Link to="/earn" className="btn btn-ghost">Lend USDT0</Link>
+          </div>
+        </div>
+        <HeroStain />
+      </section>
+
+      <Ticker />
+
+      {IS_LIVE && (
+        <section className="wrap">
+          <div className="tvl">
+            <small className="muted">Total value locked</small>
+            <div className="tvl-num num">{ready ? <CountUp value={tvl} format={(v) => (v < 1e5 ? fmtUsd(v) : fmtCompactUsd(v))} /> : '…'}</div>
+            <div className="tvl-split muted small"><span>Supplied <b>{fmtCompactUsd(supplied)}</b></span><span>Collateral <b>{fmtCompactUsd(collateral)}</b></span><span>Borrowed <b>{fmtCompactUsd(borrowed)}</b></span></div>
+          </div>
+        </section>
+      )}
+
+      <section className="wrap grid2">
+        <div className="card big">
+          <h2 className="serif">Borrow USDT0</h2>
+          <p className="muted">No maturity and no lockup. Repay any part of the loan whenever you want.</p>
+          <div className="price-list">
+            {markets.map((m) => (
+              <Link key={m.cfg.key} to={`/market/${m.cfg.key}`} className="price-row">
+                <span className="mk"><TokenIcon t={m.cfg.collateral} size={26} /><b>{TOKENS[m.cfg.collateral].symbol}</b></span>
+                <span className="num">{fmtPrice(m.collateralUsd || prices[m.cfg.collateral]?.usd || 0)}</span>
+                <span className="muted small">LLTV {fmtPct(Number(m.cfg.lltv) / 1e18, 1)}</span>
+              </Link>
+            ))}
+          </div>
+          <Link to="/borrow" className="btn btn-dark">Borrow</Link>
+        </div>
+        <div className="card big">
+          <h2 className="serif">{bestApy >= 0.001 ? <>Earn up to {fmtPct(bestApy)} APY</> : 'Lend USDT0'}</h2>
+          <p className="muted">Two vaults spread deposits across the markets. Pick the one whose collateral you are willing to lend against.</p>
+          <div className="price-list">
+            <Link to="/earn" className="price-row vault-line"><span><b>Core</b><small className="muted">ETH, kBTC and a small kHYPE allocation</small></span></Link>
+            <Link to="/earn" className="price-row vault-line"><span><b>Stocks</b><small className="muted">wSPYx and wNVDAx, small caps, higher risk</small></span></Link>
+          </div>
+          <Link to="/earn" className="btn btn-dark">Lend</Link>
+        </div>
+      </section>
+
+      <section className="wrap steps">
+        <h2 className="serif">How it stays contained</h2>
+        <div className="grid3">
+          <div className="card"><h3>One market per collateral</h3><p className="muted">A loss in the NVIDIA market is shared by its lenders only. ETH lenders do not pay for it.</p></div>
+          <div className="card"><h3>Chainlink prices</h3><p className="muted">Every market reads a Chainlink feed on Ink through Morpho’s own oracle contract.</p></div>
+          <div className="card"><h3>Open liquidations</h3><p className="muted">When a loan passes its limit, anyone can repay it and take the collateral plus a bonus.</p></div>
+        </div>
+      </section>
+
+      <section className="wrap faq-home">
+        <h2 className="serif">Questions</h2>
+        <FaqList limit={5} />
+        <Link to="/faq" className="btn btn-ghost">All questions</Link>
+      </section>
+    </>
+  )
+}

@@ -1,0 +1,10 @@
+node_modules
+dist
+contracts/out
+contracts/cache
+contracts/broadcast
+.env
+*.log
+contracts/lib
+contracts/deployments/31337.json
+contracts/deployments/fork.json

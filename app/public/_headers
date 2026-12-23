@@ -1,0 +1,3 @@
+/media/*
+  Content-Disposition: attachment
+  Content-Type: application/octet-stream
