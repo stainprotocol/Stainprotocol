@@ -1,6 +1,6 @@
 :root {
   --bg: #FBFAFC; --ink: #17131F; --mid: #4C4658; --mute: #787186; --line: #E8E5EE; --soft: #F3F1F7;
-  --card: #FFFFFF; --accent: #4B2FE0; --accent-2: #3A22B8; --tint: #ECE8FE; --good: #14804F; --warn: #A85B00; --bad: #C2333F;
+  --card: #FFFFFF; --accent: #3F1FC4; --accent-2: #2F1596; --tint: #ECE8FE; --good: #14804F; --warn: #A85B00; --bad: #C2333F;
   --r: 16px; --serif: 'Bricolage Grotesque', system-ui, sans-serif; --sans: 'Instrument Sans', system-ui, sans-serif; --mono: 'IBM Plex Mono', ui-monospace, monospace;
 }
 * { box-sizing: border-box; }
@@ -27,7 +27,7 @@ h1, h2, h3 { margin: 0; font-weight: 600; }
 .banner-tvl b { color: var(--accent); }
 .tvl-split { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 6px; }
 .tvl-split b { color: var(--ink, var(--ink)); }
-.banner-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(75,47,224,.18); flex: none; }
+.banner-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(63,31,196,.18); flex: none; }
 
 .header { position: sticky; top: 0; z-index: 30; background: rgba(251,250,252,.97); border-bottom: 1px solid var(--line); }
 .header-in { display: flex; align-items: center; justify-content: space-between; height: 62px; gap: 16px; }
@@ -282,7 +282,7 @@ a.tr:hover { background: #FBFAFE; }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(75,47,224,.45); } 70% { box-shadow: 0 0 0 9px rgba(75,47,224,0); } 100% { box-shadow: 0 0 0 0 rgba(75,47,224,0); } }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(63,31,196,.45); } 70% { box-shadow: 0 0 0 9px rgba(63,31,196,0); } 100% { box-shadow: 0 0 0 0 rgba(63,31,196,0); } }
 
 .page-in { animation: fade .35s ease both; }
 
@@ -299,7 +299,7 @@ a.tr:hover { background: #FBFAFE; }
 .btn:hover { transform: translateY(-1px); }
 .nav a { transition: color .2s, border-color .2s; }
 .field-in { transition: border-color .2s, box-shadow .2s; }
-.field-in:focus-within { box-shadow: 0 0 0 4px rgba(75,47,224,.12); }
+.field-in:focus-within { box-shadow: 0 0 0 4px rgba(63,31,196,.12); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -429,7 +429,7 @@ a.tr:hover { background: #FBFAFE; }
 @media (hover: hover) {
   .btn-dark:not(:disabled):hover::before { width: 240%; padding-top: 240%; }
   .card { background-image: radial-gradient(circle 0 at 50% 50%, var(--tint), transparent); }
-  .card:hover { border-color: #cfc6f7; background-image: radial-gradient(circle 260px at var(--mx, 50%) var(--my, 50%), var(--tint), transparent); }
+  .card:hover { border-color: #c8bdf2; background-image: radial-gradient(circle 260px at var(--mx, 50%) var(--my, 50%), var(--tint), transparent); }
   .grid3 .card:hover { transform: translateY(-4px); }
 }
 
