@@ -26,7 +26,8 @@ const readCache = (): { block: bigint; coll: Record<string, bigint> } => {
 }
 
 async function sync(ids: Hex[], state: { block: bigint; coll: Record<string, bigint> }) {
-  const head = await logsClient.getBlockNumber()
+  // Stop at the safe head so a reorg cannot leave replaced events in the cache.
+  const head = (await logsClient.getBlock({ blockTag: 'safe' })).number
   for (let from = state.block + 1n; from <= head; from += SPAN) {
     const to = from + SPAN - 1n > head ? head : from + SPAN - 1n
     const logs = await logsClient.request({ method: 'eth_getLogs', params: [{ address: DEPLOY.morpho as Hex, fromBlock: `0x${from.toString(16)}`, toBlock: `0x${to.toString(16)}`, topics: [topics, ids] }] })
