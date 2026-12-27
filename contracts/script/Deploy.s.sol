@@ -97,7 +97,7 @@ contract Deploy is Script {
 
     function _handOver(address vault, address next) internal {
         IVault(vault).setCurator(next);
-        IVault(vault).setIsAllocator(next, true);
+        if (next != bot) IVault(vault).setIsAllocator(next, true);
         IVault(vault).setIsAllocator(owner, false);
         IVault(vault).transferOwnership(next);
     }
