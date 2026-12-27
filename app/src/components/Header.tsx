@@ -28,13 +28,13 @@ export function Header() {
 
   return (
     <>
-      <div className="banner">
-        <span className="banner-dot" />
-        {IS_LIVE
-          ? <span><b>{BRAND} is live on Ink.</b><span className="hide-sm"> Borrow USDT0 against crypto and tokenized stocks.</span></span>
-          : <span><b>Preview.</b> Contracts are not deployed yet, so deposits and loans are off.</span>}
-        {IS_LIVE && ready && <Link to="/stats" className="banner-tvl">TVL <b className="num">{tvl < 1e5 ? fmtUsd(tvl) : fmtCompactUsd(tvl)}</b></Link>}
-      </div>
+      {IS_LIVE && (
+        <div className="banner">
+          <span className="banner-dot" />
+          <span><b>{BRAND} is live on Ink.</b><span className="hide-sm"> Borrow USDT0 against crypto and tokenized stocks.</span></span>
+          {ready && <Link to="/stats" className="banner-tvl">TVL <b className="num">{tvl < 1e5 ? fmtUsd(tvl) : fmtCompactUsd(tvl)}</b></Link>}
+        </div>
+      )}
       <header className="header">
         <div className="wrap header-in">
           <Link to="/" aria-label={`${BRAND_FULL} home`}><Logo /></Link>
