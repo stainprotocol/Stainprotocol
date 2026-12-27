@@ -61,13 +61,13 @@ contract Deploy is Script {
         bot = vm.envAddress("BOT");
 
         Listing[] memory core = new Listing[](3);
-        core[0] = Listing("weth", C.WETH, C.ETH_USD, 18, 0.77e18, 250_000e6);
-        core[1] = Listing("kbtc", C.KBTC, C.BTC_USD, 8, 0.77e18, 250_000e6);
-        core[2] = Listing("khype", C.KHYPE, C.HYPE_USD, 18, 0.625e18, 25_000e6);
+        core[0] = Listing("weth", C.WETH, C.ETH_USD, 18, 0.77e18, 125_000e6);
+        core[1] = Listing("kbtc", C.KBTC, C.BTC_USD, 8, 0.77e18, 50_000e6);
+        core[2] = Listing("khype", C.KHYPE, C.HYPE_USD, 18, 0.625e18, 2_000e6);
 
         Listing[] memory stocks = new Listing[](2);
-        stocks[0] = Listing("wspyx", C.WSPYX, C.WSPYX_USD, 18, 0.625e18, 10_000e6);
-        stocks[1] = Listing("wnvdax", C.WNVDAX, C.WNVDAX_USD, 18, 0.625e18, 5_000e6);
+        stocks[0] = Listing("wspyx", C.WSPYX, C.WSPYX_USD, 18, 0.625e18, 1_500e6);
+        stocks[1] = Listing("wnvdax", C.WNVDAX, C.WNVDAX_USD, 18, 0.625e18, 500e6);
 
         vm.startBroadcast();
         (, owner,) = vm.readCallers();
