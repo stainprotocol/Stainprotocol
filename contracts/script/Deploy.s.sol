@@ -35,9 +35,11 @@ interface IVault {
     function acceptCap(MarketParams memory) external;
     function setSupplyQueue(Id[] calldata) external;
     function submitTimelock(uint256) external;
+    function transferOwnership(address) external;
 }
 
-/// @dev Env: BRAND (vault name prefix), TICKER (vault symbol prefix), BOT (liquidator owner and vault allocator).
+/// @dev Env: BRAND (vault name prefix), TICKER (vault symbol prefix), BOT (liquidator owner and vault allocator),
+///      OWNER (optional; receives curator role and a pending vault ownership transfer to accept).
 contract Deploy is Script {
     using MarketParamsLib for MarketParams;
 
@@ -75,6 +77,11 @@ contract Deploy is Script {
         address stockVault = _vault(string.concat(brand, " Stocks USDT0"), string.concat(ticker, "sUSDT0"), stocks);
         address liquidator = address(new Liquidator(C.MORPHO, C.POOL_MANAGER, C.WETH, bot));
         address leverage = address(new LeverageRouter(C.MORPHO, C.WETH));
+        address next = vm.envOr("OWNER", owner);
+        if (next != owner) {
+            _handOver(coreVault, next);
+            _handOver(stockVault, next);
+        }
         vm.stopBroadcast();
 
         vm.serializeAddress("d", "morpho", C.MORPHO);
@@ -86,6 +93,13 @@ contract Deploy is Script {
         vm.serializeUint("d", "startBlock", block.number);
         json = vm.serializeString("d", "oracles", oracleJson);
         vm.writeJson(json, string.concat("./deployments/", vm.envOr("OUT", vm.toString(block.chainid)), ".json"));
+    }
+
+    function _handOver(address vault, address next) internal {
+        IVault(vault).setCurator(next);
+        IVault(vault).setIsAllocator(next, true);
+        IVault(vault).setIsAllocator(owner, false);
+        IVault(vault).transferOwnership(next);
     }
 
     function _vault(string memory name, string memory symbol, Listing[] memory l) internal returns (address vault) {
