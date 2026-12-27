@@ -37,7 +37,7 @@ export type Position = {
   collateral: bigint
 }
 
-export type VaultState = { address: Address; totalAssets: bigint; apy: number; shares: bigint; assets: bigint; name: string; tag: string; blurb: string }
+export type VaultState = { address: Address; totalAssets: bigint; apy: number; shares: bigint; assets: bigint; room: bigint; name: string; tag: string; blurb: string }
 
 export const marketParams = (cfg: MarketConfig): Params => ({
   loanToken: TOKENS[cfg.loan].address,
@@ -126,16 +126,17 @@ export function ProtocolProvider({ children }: { children: ReactNode }) {
     if (IS_LIVE) {
       const vs = await Promise.all(VAULTS.map(async (v) => {
         const va = v.address as Address
-        const [ta, name, sh, pos] = await Promise.all([
+        const [ta, name, sh, pos, room] = await Promise.all([
           publicClient.readContract({ address: va, abi: vaultAbi, functionName: 'totalAssets' }),
           publicClient.readContract({ address: va, abi: vaultAbi, functionName: 'name' }),
           address ? publicClient.readContract({ address: va, abi: vaultAbi, functionName: 'balanceOf', args: [address] }) : Promise.resolve(0n),
           Promise.all(ms.map((m) => publicClient.readContract({ address: DEPLOY.morpho as Address, abi: morphoAbi, functionName: 'position', args: [m.id, va] }).then((r) => (r[0] * (m.totalSupply + 1n)) / (m.supplyShares + 1_000_000n)).catch(() => 0n))),
-        ]).catch(() => [0n, `${BRAND} ${v.label}`, 0n, ms.map(() => 0n)] as const)
+          publicClient.readContract({ address: va, abi: vaultAbi, functionName: 'maxDeposit', args: [address ?? va] }),
+        ]).catch(() => [0n, `${BRAND} ${v.label}`, 0n, ms.map(() => 0n), 0n] as const)
         const assets = sh > 0n ? await publicClient.readContract({ address: va, abi: vaultAbi, functionName: 'convertToAssets', args: [sh] }).catch(() => 0n) : 0n
         const tot = pos.reduce((s, x) => s + x, 0n)
         const apy = tot > 0n ? ms.reduce((s, m, i) => s + m.supplyApy * Number(pos[i]), 0) / Number(tot) : 0
-        return { address: va, totalAssets: ta, name, shares: sh, assets, apy, tag: v.tag, blurb: v.blurb }
+        return { address: va, totalAssets: ta, name, shares: sh, assets, room, apy, tag: v.tag, blurb: v.blurb }
       }))
       setVaults(vs)
     }
