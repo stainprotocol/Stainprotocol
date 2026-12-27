@@ -40,12 +40,3 @@ export function GitHubIcon({ size = 16 }: { size?: number }) {
     </svg>
   )
 }
-
-export function MorphoBadge() {
-  return (
-    <a className="morpho-badge" href="https://morpho.org" target="_blank" rel="noreferrer">
-      <img src="/partners/morpho.png" alt="" width={18} height={18} />
-      <span>Powered by <b>Morpho</b></span>
-    </a>
-  )
-}

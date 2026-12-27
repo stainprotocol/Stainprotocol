@@ -341,11 +341,6 @@ a.tr:hover { background: #FBFAFE; }
 .page h1 .tag { font-size: 12px; position: relative; top: -4px; }
 .lev-note { margin: 0 0 14px; line-height: 1.55; }
 .side-stack { grid-template-columns: minmax(0, 1fr); } .side-stack > * { min-width: 0; }
-.morpho-badge { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px 0 7px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: 12.5px; color: var(--mid); margin-bottom: 16px; transition: border-color .2s, transform .2s; }
-.morpho-badge:hover { border-color: #2470FF; transform: translateY(-1px); }
-.morpho-badge img { width: 18px; height: 18px; border-radius: 5px; }
-.morpho-badge b { color: var(--ink); font-weight: 700; }
-.footer-in .morpho-badge { display: flex; width: max-content; margin: 4px 0 14px; }
 /* Morpho-style motion */
 .hero { position: relative; overflow-x: clip; }
 .statbar .num, .stat b { transition: color .3s; }
@@ -464,7 +459,6 @@ html.dark .btn-ghost { background: rgba(255,255,255,.06); border-color: rgba(255
 html.dark .btn-ghost:hover { border-color: rgba(255,255,255,.32); }
 html.dark .card:hover { border-color: rgba(155,130,255,.45); }
 html.dark .footer { background: rgba(7,5,14,.6); }
-html.dark .morpho-badge { background: rgba(255,255,255,.06); }
 html.dark .acct-menu, html.dark .modal { background: #140E26; border-color: var(--line); }
 html.dark .wallet-item:hover { background: rgba(123,92,255,.12); }
 html.dark .xlink:hover { background: var(--ink); color: var(--bg); }

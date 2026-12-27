@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { BRAND_FULL, EXPLORER, SOCIAL } from '../config'
-import { GitHubIcon, Logo, MorphoBadge, XIcon } from './Logo'
+import { GitHubIcon, Logo, XIcon } from './Logo'
 import { InkEdge } from './Motion'
 
 export function Footer() {
@@ -11,7 +11,6 @@ export function Footer() {
         <div>
           <Logo />
           <p className="muted small">{BRAND_FULL} is a non-custodial lending market on Ink.</p>
-          <MorphoBadge />
           {SOCIAL.x && <a className="xlink" href={SOCIAL.x} target="_blank" rel="noreferrer" aria-label="X"><XIcon /></a>}
           {SOCIAL.github && <a className="xlink" href={SOCIAL.github} target="_blank" rel="noreferrer" aria-label="GitHub"><GitHubIcon /></a>}
         </div>
