@@ -1,5 +1,6 @@
+import { useLayoutEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { CountUp, HeroStain, Ticker, Words } from '../components/Motion'
+import { CountUp, HeroStain, Starfield, Ticker, Words } from '../components/Motion'
 import { TokenIcon } from '../components/TokenIcon'
 import { IS_LIVE, TOKENS } from '../config'
 import { fmtCompactUsd, fmtPct, fmtPrice, fmtUsd } from '../lib/format'
@@ -12,8 +13,15 @@ export function Home() {
   const { tvl, supplied, borrowed, collateral, ready } = useTvl()
   const bestApy = Math.max(0, ...vaults.map((v) => v.apy), ...markets.map((m) => m.supplyApy))
 
+  // Layout effect so the class is set before HeroStain reads --accent.
+  useLayoutEffect(() => {
+    document.documentElement.classList.add('dark')
+    return () => document.documentElement.classList.remove('dark')
+  }, [])
+
   return (
     <>
+      <Starfield />
       <section className="hero wrap">
         <div className="hero-copy">
           <h1 className="serif hero-title"><Words text="Borrow against crypto and stocks on Ink" /></h1>
