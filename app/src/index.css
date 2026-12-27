@@ -435,7 +435,7 @@ a.tr:hover { background: #FBFAFE; }
 .vault-line { grid-template-columns: 1fr; }
 .vault-line span:last-child { text-align: left; display: flex; flex-direction: column; gap: 3px; }
 
-/* Dark landing page */
+/* Dark theme */
 .starfield { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
 .starfield canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .nebula { position: absolute; inset: -20%; background:
@@ -470,3 +470,14 @@ html.dark .wallet-item:hover { background: rgba(123,92,255,.12); }
 html.dark .xlink:hover { background: var(--ink); color: var(--bg); }
 html.dark .blot-tok .tok { box-shadow: 0 0 0 4px rgba(255,255,255,.08), 0 0 24px rgba(123,92,255,.5); }
 html.dark .stain canvas { filter: drop-shadow(0 0 40px rgba(123,92,255,.45)); }
+html.dark .chip, html.dark .search, html.dark .picker-btn, html.dark .quote, html.dark .dpick, html.dark .dpn a, html.dark .field-in { background: rgba(255,255,255,.04); }
+html.dark .chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+html.dark .table, html.dark .panel, html.dark .dgrid { background: var(--card); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+html.dark a.tr:hover { background: rgba(255,255,255,.04); }
+html.dark .vault-form { background: rgba(255,255,255,.03); }
+html.dark .tabs button.on { background: rgba(255,255,255,.1); box-shadow: none; }
+html.dark .picker-menu { background: #140E26; box-shadow: 0 12px 32px rgba(0,0,0,.5); }
+html.dark .alert { background: rgba(255,181,71,.08); border-color: rgba(255,181,71,.35); }
+html.dark .alert.bad { background: rgba(255,107,120,.08); border-color: rgba(255,107,120,.35); }
+html.dark .search::placeholder, html.dark .field-in input::placeholder { color: var(--mute); }
+html.dark input, html.dark select { color: var(--ink); }
