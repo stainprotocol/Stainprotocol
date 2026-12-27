@@ -3,7 +3,7 @@ import { formatUnits, maxUint256, parseUnits, type Address, type WalletClient } 
 import { DEPLOY, IS_LIVE, TOKENS } from '../config'
 import { erc20Abi, morphoAbi, wethAbi } from '../lib/abi'
 import { explorerTx, publicClient } from '../lib/chain'
-import { fmtAmt, fmtPct, fmtUsd } from '../lib/format'
+import { errText, fmtAmt, fmtPct, fmtUsd } from '../lib/format'
 import { healthFactor, liquidationPriceUsd, maxBorrowable, useProtocol, type MarketState } from '../lib/protocol'
 import { useWallet } from '../lib/wallet'
 import { TokenIcon } from './TokenIcon'
@@ -140,8 +140,8 @@ export function ActionPanel({ m, initial = 'borrow' }: { m: MarketState; initial
       setDone(hash)
       setAmt(''); setBorrowAmt('')
       await refresh()
-    } catch (e: any) {
-      setErr(e?.shortMessage || e?.details || e?.message || 'Transaction failed')
+    } catch (e) {
+      setErr(errText(e, 'Transaction failed'))
     } finally {
       setStep('')
     }

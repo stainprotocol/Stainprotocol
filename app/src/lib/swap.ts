@@ -107,7 +107,7 @@ export async function relayQuote(q: QuoteReq): Promise<Quote> {
     toAmount: big(out.amount),
     toAmountMin: big(out.minimumAmount ?? out.amount),
     seconds: Number(d.details.timeEstimate ?? 0),
-    feeUsd: Object.values(d.fees ?? {}).reduce((a: number, f: any) => a + Number(f?.amountUsd ?? 0), 0) || undefined,
+    feeUsd: Object.values<{ amountUsd?: string } | undefined>(d.fees ?? {}).reduce((a: number, f) => a + Number(f?.amountUsd ?? 0), 0) || undefined,
     txs,
     track: { kind: 'relay', requestId },
   }
@@ -133,13 +133,16 @@ export async function trackStatus(q: Quote, txHash: string): Promise<'done' | 'f
 }
 
 type Phantom = { connect: () => Promise<{ publicKey: { toString(): string } }>; signAndSendTransaction: (tx: unknown) => Promise<{ signature: string }> }
-export const phantom = (): Phantom | undefined => (window as any).phantom?.solana ?? ((window as any).solana?.isPhantom ? (window as any).solana : undefined)
+export const phantom = (): Phantom | undefined => {
+  const w = window as { phantom?: { solana?: Phantom }; solana?: Phantom & { isPhantom?: boolean } }
+  return w.phantom?.solana ?? (w.solana?.isPhantom ? w.solana : undefined)
+}
 
 export async function solBalance(owner: string, token: SwapToken): Promise<bigint> {
   const rpc = (method: string, params: unknown[]) => fetch(solana.rpcUrls.default.http[0], { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }) }).then((r) => r.json())
   if (token.address === SOL_NATIVE) return BigInt((await rpc('getBalance', [owner])).result.value)
   const d = await rpc('getTokenAccountsByOwner', [owner, { mint: token.address }, { encoding: 'jsonParsed' }])
-  return d.result.value.reduce((a: bigint, x: any) => a + BigInt(x.account.data.parsed.info.tokenAmount.amount), 0n)
+  return d.result.value.reduce((a: bigint, x: { account: { data: { parsed: { info: { tokenAmount: { amount: string } } } } } }) => a + BigInt(x.account.data.parsed.info.tokenAmount.amount), 0n)
 }
 
 export async function sendSolana(q: Quote): Promise<string> {

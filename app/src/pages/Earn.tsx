@@ -7,7 +7,7 @@ import { TokenIcon } from '../components/TokenIcon'
 import { API_URL, BRAND, IS_LIVE, TOKENS, VAULTS } from '../config'
 import { erc20Abi, vaultAbi } from '../lib/abi'
 import { explorerTx, publicClient } from '../lib/chain'
-import { fmtAmt, fmtPct, fmtUsd } from '../lib/format'
+import { errText, fmtAmt, fmtPct, fmtUsd } from '../lib/format'
 import { useProtocol, type VaultState } from '../lib/protocol'
 import { useWallet } from '../lib/wallet'
 
@@ -77,8 +77,8 @@ function VaultRow({ vault }: { vault: VaultState }) {
         return c.writeContract({ address: va, abi: vaultAbi, functionName: 'withdraw', args: [a, me, me], account: me, chain: c.chain })
       })
       setMsg({ ok: h }); setAmt(''); refresh()
-    } catch (e: any) {
-      setMsg({ err: e?.shortMessage || e?.message || 'Failed' })
+    } catch (e) {
+      setMsg({ err: errText(e, 'Failed') })
     } finally { setStep('') }
   }
 

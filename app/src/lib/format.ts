@@ -21,3 +21,9 @@ export const fmtAmt = (v: bigint, dec: number, dp = 4) => {
 }
 
 export const short = (a?: string) => (a ? `${a.slice(0, 6)}…${a.slice(-4)}` : '')
+
+/** The most readable message from a thrown wallet or viem error. */
+export function errText(e: unknown, fallback: string) {
+  const x = e as { shortMessage?: string; details?: string; message?: string } | undefined
+  return x?.shortMessage || x?.details || x?.message || fallback
+}

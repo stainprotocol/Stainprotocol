@@ -2,8 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { erc20Abi, formatUnits, parseUnits, type Address, type Hex } from 'viem'
 import { TokenIcon } from '../components/TokenIcon'
-import { BRAND, inkChain } from '../config'
-import { fmtAmt } from '../lib/format'
+import { BRAND, inkChain, type TokenKey } from '../config'
+import { errText, fmtAmt } from '../lib/format'
 import { clientFor, lifiQuote, NATIVE, phantom, quoteAll, sendSolana, solBalance, SWAP_CHAINS, trackStatus, type Quote } from '../lib/swap'
 import { useWallet } from '../lib/wallet'
 
@@ -51,7 +51,7 @@ function Side({ label, chainId, token, onChain, onToken, evmOnly }: { label: str
         <Picker label={`${label} chain`} value={chainId} onChange={onChain}
           options={SWAP_CHAINS.filter((x) => !(evmOnly && x.svm)).map((x) => ({ v: x.chain.id, name: x.name, icon: <ChainIcon id={x.chain.id} /> }))} />
         <Picker label={`${label} token`} value={token} onChange={onToken}
-          options={c.tokens.map((t) => ({ v: t.address, name: t.symbol, icon: <TokenIcon t={t.symbol as any} size={22} /> }))} />
+          options={c.tokens.map((t) => ({ v: t.address, name: t.symbol, icon: <TokenIcon t={t.symbol as TokenKey} size={22} /> }))} />
       </div>
     </div>
   )
@@ -95,7 +95,7 @@ export function Swap() {
     const pc = clientFor(fc.chain)
     const p = ft.address === NATIVE ? pc.getBalance({ address }) : pc.readContract({ address: ft.address, abi: erc20Abi, functionName: 'balanceOf', args: [address] })
     p.then(setBal).catch(() => {})
-  }, [address, sol, svm, fc.chain, ft.address, done])
+  }, [address, sol, svm, fc.chain, ft, done])
 
   useEffect(() => {
     setQuotes([]); setQErr(''); setPick(0)
@@ -158,8 +158,8 @@ export function Swap() {
           if (s !== 'pending') { setDone({ hash, status: s, explorer: fc.explorer }); break }
         }
       }
-    } catch (e: any) {
-      setErr(e?.shortMessage || e?.details || e?.message || 'Transaction failed')
+    } catch (e) {
+      setErr(errText(e, 'Transaction failed'))
     } finally {
       setStep('')
     }
@@ -186,7 +186,7 @@ export function Swap() {
             </div>
             <div className="field-in">
               <input inputMode="decimal" placeholder="0.00" value={amt} onChange={(e) => setAmt(e.target.value.replace(/[^0-9.]/g, ''))} />
-              <span className="field-tok"><TokenIcon t={ft.symbol as any} size={22} />{ft.symbol}</span>
+              <span className="field-tok"><TokenIcon t={ft.symbol as TokenKey} size={22} />{ft.symbol}</span>
             </div>
           </label>
           <button className="swap-flip" onClick={flip} aria-label="Flip">↓↑</button>

@@ -1,21 +1,22 @@
-import { Vault } from './pages/Vault'
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import { useInkHover, useReveal } from './components/Motion'
 import { WalletModal } from './components/WalletModal'
-import { Borrow } from './pages/Borrow'
-import { Docs } from './pages/Docs'
-import { Earn } from './pages/Earn'
-import { Swap } from './pages/Swap'
 import { Faq } from './pages/Faq'
 import { Home } from './pages/Home'
-import { Market } from './pages/Market'
-import { NotFound } from './pages/NotFound'
-import { Portfolio } from './pages/Portfolio'
-import { Stats } from './pages/Stats'
-import { Risk } from './pages/Risk'
+
+const Vault = lazy(() => import('./pages/Vault').then((m) => ({ default: m.Vault })))
+const Borrow = lazy(() => import('./pages/Borrow').then((m) => ({ default: m.Borrow })))
+const Docs = lazy(() => import('./pages/Docs').then((m) => ({ default: m.Docs })))
+const Earn = lazy(() => import('./pages/Earn').then((m) => ({ default: m.Earn })))
+const Swap = lazy(() => import('./pages/Swap').then((m) => ({ default: m.Swap })))
+const Market = lazy(() => import('./pages/Market').then((m) => ({ default: m.Market })))
+const NotFound = lazy(() => import('./pages/NotFound').then((m) => ({ default: m.NotFound })))
+const Portfolio = lazy(() => import('./pages/Portfolio').then((m) => ({ default: m.Portfolio })))
+const Stats = lazy(() => import('./pages/Stats').then((m) => ({ default: m.Stats })))
+const Risk = lazy(() => import('./pages/Risk').then((m) => ({ default: m.Risk })))
 
 export default function App() {
   const { pathname } = useLocation()
@@ -26,6 +27,7 @@ export default function App() {
     <>
       <Header />
       <main key={pathname.split('/')[1]} className="page-in">
+        <Suspense fallback={null}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/earn" element={<Earn />} />
@@ -41,6 +43,7 @@ export default function App() {
           <Route path="/vault/:address" element={<Vault />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
+        </Suspense>
       </main>
       <Footer />
       <WalletModal />
