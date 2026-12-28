@@ -98,7 +98,7 @@ export function Swap() {
   }, [address, sol, svm, fc.chain, ft, done])
 
   useEffect(() => {
-    setQuotes([]); setQErr(''); setPick(0)
+    setQuotes([]); setQErr(''); setPick(0); setLoading(false)
     if (amount === 0n || (fromChain === toChain && ft.address === tt.address)) return
     let live = true
     setLoading(true)
@@ -189,7 +189,7 @@ export function Swap() {
               <span className="field-tok"><TokenIcon t={ft.symbol as TokenKey} size={22} />{ft.symbol}</span>
             </div>
           </label>
-          <button className="swap-flip" onClick={flip} aria-label="Flip">↓↑</button>
+          <button className="swap-flip" onClick={flip} disabled={svm} title={svm ? 'Solana is only supported as a source' : undefined} aria-label="Flip">↓↑</button>
           <Side label="To" evmOnly chainId={toChain} token={tt.address} onChain={(id) => setChain('to', id)} onToken={setToToken} />
 
           {loading && <p className="fine">Finding routes…</p>}
@@ -204,7 +204,8 @@ export function Swap() {
             </div>
           )}
           {svm && <p className="fine">{sol ? <>Paying from Phantom {sol.slice(0, 4)}…{sol.slice(-4)}. Funds arrive at your connected EVM wallet on {tc.name}.</> : 'Bridging from Solana uses Phantom to pay and your connected EVM wallet to receive.'}</p>}
-          {q && <p className="fine">Minimum received {fmtAmt(q.toAmountMin, tt.decimals)} {tt.symbol} (0.5% slippage).</p>}
+          {!loading && !q && qErr && <p className="err">No route for this amount or pair. Try a larger amount or another token.</p>}
+          {q && <p className="fine">Minimum received {fmtAmt(q.toAmountMin, tt.decimals)} {tt.symbol}{q.toAmount > 0n && q.toAmountMin < q.toAmount ? ` (${(Number((q.toAmount - q.toAmountMin) * 10000n / q.toAmount) / 100).toFixed(2)}% max slippage)` : ''}.</p>}
 
           <button className="btn btn-dark wide" disabled={Boolean(invalid) || Boolean(step)} onClick={run}>
             {step || (!address ? 'Connect wallet' : svm && !sol ? 'Connect Phantom' : invalid ?? (fromChain === toChain ? 'Swap' : 'Bridge'))}
