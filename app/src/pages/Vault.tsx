@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { StatBar } from '../components/Stat'
 import { TokenIcon } from '../components/TokenIcon'
-import { API_URL, BRAND, VAULTS } from '../config'
+import { API_URL, BRAND, VAULTS, type TokenKey } from '../config'
 import { explorerAddr } from '../lib/chain'
 import { fmtPct, fmtUsd } from '../lib/format'
 
@@ -74,7 +74,7 @@ export function Vault() {
           const key = a.market.split('/')[0]
           return (
             <Link key={a.market} className="tr" to={`/market/${key.toLowerCase()}`}>
-              <span className="mk"><TokenIcon t={key as any} /><span><b>{a.market}</b><span className="bar"><i style={{ width: `${(share * 100).toFixed(1)}%` }} /></span></span></span>
+              <span className="mk"><TokenIcon t={key as TokenKey} /><span><b>{a.market}</b><span className="bar"><i style={{ width: `${(share * 100).toFixed(1)}%` }} /></span></span></span>
               <span className="r num">{fmtUsd(a.assets)}<small className="muted"> {fmtPct(share, 1)}</small></span>
               <span className="r num hide-sm">{fmtUsd(a.cap)}</span>
               <span className="r num">{fmtPct(a.supplyApy)}</span>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { API_URL } from '../config'
+import { API_URL, type TokenKey } from '../config'
 import { explorerTx } from '../lib/chain'
 import { TokenIcon } from './TokenIcon'
 
@@ -20,7 +20,7 @@ export function TxHistory({ address }: { address: string }) {
         <a key={e.tx + e.type + e.amount} className="tr" href={explorerTx(e.tx)} target="_blank" rel="noreferrer">
           <span className={e.type.startsWith('Liquidat') || e.type === 'Collateral seized' ? 'bad' : ''}><b>{e.type}</b></span>
           <span className="small">{e.market}</span>
-          <span className="num"><TokenIcon t={e.token as any} size={16} /> {e.amount.toLocaleString(undefined, { maximumFractionDigits: e.amount < 1 ? 6 : 2 })} {e.token}</span>
+          <span className="num"><TokenIcon t={e.token as TokenKey} size={16} /> {e.amount.toLocaleString(undefined, { maximumFractionDigits: e.amount < 1 ? 6 : 2 })} {e.token}</span>
           <span className="small muted">{new Date(e.time * 1000).toLocaleString()}</span>
         </a>
       ))}

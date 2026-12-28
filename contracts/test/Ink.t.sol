@@ -139,11 +139,12 @@ contract InkForkTest is Test {
         return abi.encode(uint8(1), abi.encode(PoolKey(c0, c1, 0x800000, 1, STOCK_HOOK)));
     }
 
+    // The USDG/USDT0 exit holds only a few thousand USDT0, so stock liquidations are sized to fit it.
     function test_liquidate_wspyx() public {
         bytes[] memory h = new bytes[](2);
         h[0] = _stockHop(C.USDG, C.WSPYX);
         h[1] = _v3(USDG_USDT0);
-        _liquidation(".vaultStocks", _mp("wspyx", C.WSPYX, 0.625e18), 4_500e6, h);
+        _liquidation(".vaultStocks", _mp("wspyx", C.WSPYX, 0.625e18), 1_500e6, h);
     }
 
     function test_liquidate_wnvdax() public {
@@ -151,7 +152,7 @@ contract InkForkTest is Test {
         h[0] = _stockHop(C.WNVDAX, C.WSPYX);
         h[1] = _stockHop(C.USDG, C.WSPYX);
         h[2] = _v3(USDG_USDT0);
-        _liquidation(".vaultStocks", _mp("wnvdax", C.WNVDAX, 0.625e18), 2_400e6, h);
+        _liquidation(".vaultStocks", _mp("wnvdax", C.WNVDAX, 0.625e18), 1_500e6, h);
     }
 
     function test_leverage_open_close_weth() public {

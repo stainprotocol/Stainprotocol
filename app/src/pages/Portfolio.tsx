@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { TokenIcon } from '../components/TokenIcon'
 import { StatBar } from '../components/Stat'
-import { API_URL, TOKENS } from '../config'
+import { API_URL, TOKENS, type TokenKey } from '../config'
 import { fmtAmt, fmtPct, fmtUsd } from '../lib/format'
 import { healthFactor, useProtocol } from '../lib/protocol'
 import { useWallet } from '../lib/wallet'
@@ -81,7 +81,7 @@ export function Portfolio() {
           const usd = (k === 'ETH' ? prices.WETH?.usd : prices[k as keyof typeof TOKENS]?.usd) ?? 0
           return (
             <div key={k} className="tr">
-              <span className="mk"><TokenIcon t={k as any} /><b>{t.symbol}</b></span>
+              <span className="mk"><TokenIcon t={k as TokenKey} /><b>{t.symbol}</b></span>
               <span className="r num">{fmtAmt(balances[k], t.decimals)}</span>
               <span className="r num">{fmtUsd((Number(balances[k]) / 10 ** t.decimals) * usd)}</span>
             </div>

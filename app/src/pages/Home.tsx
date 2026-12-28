@@ -60,6 +60,11 @@ export function Home() {
             <Link to="/earn" className="price-row vault-line"><span><b>Core</b><small className="muted">ETH, kBTC and a small kHYPE allocation</small></span></Link>
             <Link to="/earn" className="price-row vault-line"><span><b>Stocks</b><small className="muted">wSPYx and wNVDAx, small caps, higher risk</small></span></Link>
           </div>
+          <ul className="lend-facts">
+            <li><b>Paid by borrowers</b><span className="muted small">Interest accrues every block</span></li>
+            <li><b>No lockup</b><span className="muted small">Withdraw whatever is not lent out</span></li>
+            <li><b>Capped markets</b><span className="muted small">Each collateral has its own limit</span></li>
+          </ul>
           <Link to="/earn" className="btn btn-dark">Lend</Link>
         </div>
       </section>

@@ -78,6 +78,8 @@ h1, h2, h3 { margin: 0; font-weight: 600; }
 .card.big { padding: 30px; display: flex; flex-direction: column; gap: 14px; min-height: 380px; }
 .card.big h2 { font-size: 38px; line-height: 1.05; }
 .card.big .btn { align-self: flex-start; margin-top: auto; }
+.lend-facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.lend-facts li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
 .mini-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; border-top: 1px solid var(--line); padding-top: 14px; }
 .mini-stats div { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
 .price-list { display: flex; flex-direction: column; border-top: 1px solid var(--line); }

@@ -4,7 +4,7 @@ import { POOLS } from '../../../shared/ink'
 import { DEPLOY, TOKENS } from '../config'
 import { authAbi, leverageAbi } from '../lib/abi'
 import { explorerTx, publicClient } from '../lib/chain'
-import { fmtAmt, fmtUsd } from '../lib/format'
+import { errText, fmtAmt, fmtUsd } from '../lib/format'
 import { healthFactor, liquidationPriceUsd, useProtocol, type MarketState } from '../lib/protocol'
 import { useWallet } from '../lib/wallet'
 import { ensureAllowance } from './ActionPanel'
@@ -88,8 +88,8 @@ export function LeveragePanel({ m }: { m: MarketState }) {
       })
       setDone(hash); setAmt('')
       await refresh()
-    } catch (e: any) {
-      setErr(e?.shortMessage || e?.details || e?.message || 'Transaction failed')
+    } catch (e) {
+      setErr(errText(e, 'Transaction failed'))
     } finally { setStep('') }
   }
 

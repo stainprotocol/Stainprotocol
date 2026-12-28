@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { DEPLOY, TOKENS } from '../config'
 import { erc20Abi } from './abi'
 import { publicClient } from './chain'
@@ -7,10 +7,12 @@ import { useProtocol } from './protocol'
 export function useTvl() {
   const { markets } = useProtocol()
   const [coll, setColl] = useState<Record<string, bigint>>({})
+  const latest = useRef(markets)
+  latest.current = markets
   useEffect(() => {
     if (!DEPLOY.morpho || !markets.length) return
     const load = () =>
-      Promise.all(markets.map((m) => publicClient.readContract({ address: TOKENS[m.cfg.collateral].address, abi: erc20Abi, functionName: 'balanceOf', args: [DEPLOY.morpho as `0x${string}`] }).then((b) => [m.cfg.key, b] as const).catch(() => [m.cfg.key, 0n] as const)))
+      Promise.all(latest.current.map((m) => publicClient.readContract({ address: TOKENS[m.cfg.collateral].address, abi: erc20Abi, functionName: 'balanceOf', args: [DEPLOY.morpho as `0x${string}`] }).then((b) => [m.cfg.key, b] as const).catch(() => [m.cfg.key, 0n] as const)))
         .then((r) => setColl(Object.fromEntries(r)))
     load()
     const id = setInterval(load, 60_000)

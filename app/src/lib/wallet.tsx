@@ -3,7 +3,10 @@ import { createPublicClient, createWalletClient, custom, http, type Address, typ
 import { BRAND_FULL, inkChain } from '../config'
 import { publicClient } from './chain'
 
+// EIP-1193 responses and events are untyped by spec; callers narrow them.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 type EIP1193 = { request: (a: { method: string; params?: unknown[] }) => Promise<any>; on?: (e: string, f: (...a: any[]) => void) => void; removeListener?: (e: string, f: (...a: any[]) => void) => void }
+type WcProvider = Awaited<ReturnType<typeof import('@walletconnect/ethereum-provider').EthereumProvider.init>>
 export type WalletInfo = { uuid: string; name: string; icon: string; rdns: string; provider: EIP1193 }
 
 type Ctx = {
@@ -26,7 +29,7 @@ const LS = 'stain.wallet'
 const WC_ID = import.meta.env.VITE_WC_PROJECT_ID as string | undefined
 const WC_ICON = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#3B99FC"/><path d="M12.3 15.6c4.3-4.2 11.2-4.2 15.4 0l.5.5c.2.2.2.6 0 .8l-1.8 1.7c-.1.1-.3.1-.4 0l-.7-.7c-3-2.9-7.8-2.9-10.8 0l-.8.7c-.1.1-.3.1-.4 0l-1.8-1.7c-.2-.2-.2-.6 0-.8l.8-.5zm19.1 3.5 1.6 1.6c.2.2.2.6 0 .8l-7.2 7c-.2.2-.6.2-.8 0l-5.1-5c-.1-.1-.2-.1-.2 0l-5.1 5c-.2.2-.6.2-.8 0l-7.2-7c-.2-.2-.2-.6 0-.8l1.6-1.6c.2-.2.6-.2.8 0l5.1 5c.1.1.2.1.2 0l5.1-5c.2-.2.6-.2.8 0l5.1 5c.1.1.2.1.2 0l5.1-5c.2-.2.6-.2.8 0z" fill="#fff"/></svg>')
 
-let wcInit: Promise<any> | undefined
+let wcInit: Promise<WcProvider> | undefined
 const getWc = () => {
   wcInit ??= import('@walletconnect/ethereum-provider').then(({ EthereumProvider }) =>
     EthereumProvider.init({
@@ -51,8 +54,8 @@ const wcProvider: EIP1193 = {
     if (method === 'eth_accounts') return p.session ? p.accounts : []
     return p.request({ method, params })
   },
-  on: (e, f) => { getWc().then((p) => p.on(e, f)) },
-  removeListener: (e, f) => { getWc().then((p) => p.removeListener(e, f)) },
+  on: (e, f) => { getWc().then((p) => p.on(e as 'accountsChanged', f)) },
+  removeListener: (e, f) => { getWc().then((p) => p.removeListener(e as 'accountsChanged', f)) },
 }
 export const WALLETCONNECT: WalletInfo | undefined = WC_ID ? { uuid: 'walletconnect', name: 'WalletConnect', icon: WC_ICON, rdns: 'walletconnect', provider: wcProvider } : undefined
 
@@ -75,7 +78,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     window.addEventListener('eip6963:announceProvider', onAnnounce)
     window.dispatchEvent(new Event('eip6963:requestProvider'))
     const t = setTimeout(() => {
-      const eth = (window as any).ethereum as EIP1193 | undefined
+      const eth = (window as { ethereum?: EIP1193 }).ethereum
       if (eth && seen.size === 0) {
         seen.set('injected', { uuid: 'injected', name: 'Browser Wallet', icon: '', rdns: 'injected', provider: eth })
         setWallets([...seen.values()])
@@ -121,8 +124,9 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     const hex = `0x${target.id.toString(16)}`
     try {
       await p.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: hex }] })
-    } catch (e: any) {
-      if (e?.code === 4902 || /unrecognized|not added|unknown chain/i.test(String(e?.message))) {
+    } catch (e) {
+      const err = e as { code?: number; message?: string } | undefined
+      if (err?.code === 4902 || /unrecognized|not added|unknown chain/i.test(String(err?.message))) {
         await p.request({
           method: 'wallet_addEthereumChain',
           params: [{
