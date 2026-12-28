@@ -132,19 +132,19 @@ contract InkForkTest is Test {
         bytes[] memory h = new bytes[](2);
         h[0] = abi.encode(uint8(1), abi.encode(PoolKey(C.USDC, C.KHYPE, 2500, 25, address(0))));
         h[1] = _v3(USDC_USDT0);
-        _liquidation(".vault", _mp("khype", C.KHYPE, 0.625e18), 2_000e6, h);
+        _liquidation(".vault", _mp("khype", C.KHYPE, 0.625e18), 1_000e6, h);
     }
 
     function _stockHop(address c0, address c1) internal pure returns (bytes memory) {
         return abi.encode(uint8(1), abi.encode(PoolKey(c0, c1, 0x800000, 1, STOCK_HOOK)));
     }
 
-    // The USDG/USDT0 exit holds only a few thousand USDT0, so stock liquidations are sized to fit it.
+    // _liquidation deposits twice the debt, so stock and kHYPE debts stay at half their market caps.
     function test_liquidate_wspyx() public {
         bytes[] memory h = new bytes[](2);
         h[0] = _stockHop(C.USDG, C.WSPYX);
         h[1] = _v3(USDG_USDT0);
-        _liquidation(".vaultStocks", _mp("wspyx", C.WSPYX, 0.625e18), 1_500e6, h);
+        _liquidation(".vaultStocks", _mp("wspyx", C.WSPYX, 0.625e18), 750e6, h);
     }
 
     function test_liquidate_wnvdax() public {
@@ -152,7 +152,7 @@ contract InkForkTest is Test {
         h[0] = _stockHop(C.WNVDAX, C.WSPYX);
         h[1] = _stockHop(C.USDG, C.WSPYX);
         h[2] = _v3(USDG_USDT0);
-        _liquidation(".vaultStocks", _mp("wnvdax", C.WNVDAX, 0.625e18), 1_500e6, h);
+        _liquidation(".vaultStocks", _mp("wnvdax", C.WNVDAX, 0.625e18), 250e6, h);
     }
 
     function test_leverage_open_close_weth() public {
