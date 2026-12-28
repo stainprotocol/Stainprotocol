@@ -53,7 +53,9 @@ function VaultRow({ vault }: { vault: VaultState }) {
   const loan = TOKENS.USDT0
   let a = 0n
   try { a = amt ? parseUnits(amt, 6) : 0n } catch { a = 0n }
-  const max = mode === 'deposit' ? balances.USDT0 ?? 0n : vault?.assets ?? 0n
+  const bal = mode === 'deposit' ? balances.USDT0 ?? 0n : vault?.assets ?? 0n
+  const full = mode === 'deposit' && vault.room < bal
+  const max = full ? vault.room : bal
 
   async function go() {
     if (!address) return openPicker()
@@ -106,7 +108,7 @@ function VaultRow({ vault }: { vault: VaultState }) {
             <span className="field-tok"><TokenIcon t="USDT0" size={22} />USDT0</span>
           </div>
           <button className="btn btn-dark btn-block" disabled={!!address && (a === 0n || a > max || !!step)} onClick={go}>
-            {step || (!address ? 'Connect wallet' : a > max ? 'Amount exceeds balance' : mode === 'deposit' ? 'Deposit USDT0' : 'Withdraw USDT0')}
+            {step || (!address ? 'Connect wallet' : a > max ? (full ? 'Amount exceeds vault cap' : 'Amount exceeds balance') : mode === 'deposit' ? 'Deposit USDT0' : 'Withdraw USDT0')}
           </button>
           {msg.err && <p className="err">{msg.err}</p>}
           {msg.ok && <p className="ok">Confirmed. <a href={explorerTx(msg.ok)} target="_blank" rel="noreferrer">View transaction</a></p>}

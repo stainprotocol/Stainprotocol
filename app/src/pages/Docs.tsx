@@ -52,8 +52,8 @@ const PAGES: Page[] = [
     lead: 'Supply USDT0 through a vault, or straight into one market.',
     sections: [
       { id: 'vaults', title: 'Vaults', body: <Grid head={['Market', 'Vault', 'Cap']} rows={[
-        ['WETH', 'Core', '250,000 USDT0'], ['kBTC', 'Core', '250,000 USDT0'], ['kHYPE', 'Core', '25,000 USDT0'],
-        ['wSPYx', 'Stocks', '10,000 USDT0'], ['wNVDAx', 'Stocks', '5,000 USDT0'],
+        ['WETH', 'Core', '125,000 USDT0'], ['kBTC', 'Core', '50,000 USDT0'], ['kHYPE', 'Core', '2,000 USDT0'],
+        ['wSPYx', 'Stocks', '1,500 USDT0'], ['wNVDAx', 'Stocks', '500 USDT0'],
       ]} /> },
       { id: 'yield', title: 'Yield', body: <p>Supply APY = borrow APY × utilization × (1 − fee). With no borrowers it is 0%.</p> },
       { id: 'withdraw', title: 'Withdrawing', body: <p>You can withdraw any USDT0 that is not lent out. When a market is fully borrowed, you wait for repayments or new lenders.</p> },
