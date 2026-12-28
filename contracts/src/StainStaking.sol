@@ -67,7 +67,8 @@ contract StainStaking {
 
     modifier updateReward(address account) {
         rewardPerTokenStored = rewardPerToken();
-        lastUpdateTime = lastTimeRewardApplicable();
+        // While nobody is staked the clock stays put, so the next staker or the next funding picks those rewards up.
+        if (totalSupply > 0) lastUpdateTime = lastTimeRewardApplicable();
         if (account != address(0)) {
             rewards[account] = earned(account);
             userRewardPerTokenPaid[account] = rewardPerTokenStored;
@@ -79,13 +80,14 @@ contract StainStaking {
         return block.timestamp < periodFinish ? block.timestamp : periodFinish;
     }
 
+    /// @notice Scaled by 1e36 (1e18 from `rewardRate` plus 1e18 here) so short intervals over a large stake don't round to zero.
     function rewardPerToken() public view returns (uint256) {
         if (totalSupply == 0) return rewardPerTokenStored;
-        return rewardPerTokenStored + ((lastTimeRewardApplicable() - lastUpdateTime) * rewardRate) / totalSupply;
+        return rewardPerTokenStored + ((lastTimeRewardApplicable() - lastUpdateTime) * rewardRate * 1e18) / totalSupply;
     }
 
     function earned(address account) public view returns (uint256) {
-        return (balanceOf[account] * (rewardPerToken() - userRewardPerTokenPaid[account])) / 1e18 + rewards[account];
+        return (balanceOf[account] * (rewardPerToken() - userRewardPerTokenPaid[account])) / 1e36 + rewards[account];
     }
 
     function getRewardForDuration() external view returns (uint256) {
@@ -124,14 +126,11 @@ contract StainStaking {
         getReward();
     }
 
-    /// @notice Pulls `reward` from the caller and streams it over `rewardsDuration`, rolling over any unpaid remainder.
+    /// @notice Pulls `reward` from the caller and streams it over `rewardsDuration`, rolling over anything not yet streamed to stakers.
     function notifyRewardAmount(uint256 reward) external onlyOwner nonReentrant updateReward(address(0)) {
         _pull(rewardsToken, msg.sender, reward);
-        if (block.timestamp >= periodFinish) {
-            rewardRate = (reward * 1e18) / rewardsDuration;
-        } else {
-            rewardRate = (reward * 1e18 + (periodFinish - block.timestamp) * rewardRate) / rewardsDuration;
-        }
+        uint256 unpaid = lastUpdateTime < periodFinish ? (periodFinish - lastUpdateTime) * rewardRate : 0;
+        rewardRate = (reward * 1e18 + unpaid) / rewardsDuration;
         uint256 held = rewardsToken.balanceOf(address(this));
         if (address(rewardsToken) == address(stakingToken)) held -= totalSupply;
         if (rewardRate > (held * 1e18) / rewardsDuration) revert RewardTooHigh();

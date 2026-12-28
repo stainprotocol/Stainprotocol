@@ -172,4 +172,37 @@ contract StakingTest is Test {
         s.getReward();
         assertLe(usdt.balanceOf(alice) + usdt.balanceOf(bob), 1_000e6);
     }
+
+    function test_empty_pool_rewards_not_stranded() public {
+        _fund(700e6);
+        skip(3.5 days);
+        vm.prank(alice);
+        s.stake(10e18);
+        skip(3.5 days);
+        assertApproxEqAbs(s.earned(alice), 700e6, 10);
+    }
+
+    function test_empty_period_rolls_into_next_funding() public {
+        _fund(700e6);
+        skip(10 days);
+        _fund(700e6);
+        vm.prank(alice);
+        s.stake(10e18);
+        skip(7 days);
+        assertApproxEqAbs(s.earned(alice), 1_400e6, 10);
+    }
+
+    function test_frequent_updates_with_large_stake_keep_rewards() public {
+        stain.mint(alice, 1e9 * 1e18);
+        vm.prank(alice);
+        s.stake(1e9 * 1e18);
+        _fund(700e6);
+        for (uint256 i; i < 100; i++) {
+            skip(1);
+            vm.prank(bob);
+            s.stake(1);
+        }
+        skip(7 days);
+        assertApproxEqAbs(s.earned(alice) + s.earned(bob), 700e6, 10);
+    }
 }
