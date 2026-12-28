@@ -403,8 +403,9 @@ a.tr:hover { background: #FBFAFE; }
 .blot-tok .tok { display: block; box-shadow: 0 0 0 4px rgba(255,255,255,.16); }
 @keyframes pop { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: none; } }
 @keyframes bob { 0%, 100% { transform: translateY(5px); } 50% { transform: translateY(-7px); } }
-.b0 { left: 50%; top: 48%; } .b1 { left: 36%; top: 36%; animation-delay: .45s; } .b2 { left: 66%; top: 64%; animation-delay: .55s; } .b3 { left: 64%; top: 32%; animation-delay: .65s; } .b4 { left: 38%; top: 69%; animation-delay: .75s; }
-.b1 > span { animation-delay: -1s; } .b2 > span { animation-delay: -2.2s; } .b3 > span { animation-delay: -3.1s; } .b4 > span { animation-delay: -4s; }
+.b0 { left: 50%; top: 48%; } .b1 { left: 36%; top: 36%; animation-delay: .45s; } .b2 { left: 66%; top: 69%; animation-delay: .55s; } .b3 { left: 64%; top: 27%; animation-delay: .65s; } .b4 { left: 38%; top: 69%; animation-delay: .75s; } .b5 { left: 70%; top: 48%; animation-delay: .85s; }
+.stain-tok { background: #0d0a1a; padding: 5px; object-fit: contain; }
+.b1 > span { animation-delay: -1s; } .b2 > span { animation-delay: -2.2s; } .b3 > span { animation-delay: -3.1s; } .b4 > span { animation-delay: -4s; } .b5 > span { animation-delay: -1.6s; }
 
 .word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .14em; margin-bottom: -.14em; }
 .word > span { display: inline-block; animation: word .8s cubic-bezier(.2,.8,.2,1) both; }
