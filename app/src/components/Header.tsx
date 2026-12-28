@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { BRAND, EXPLORER, IS_LIVE, inkChain } from '../config'
+import { BRAND, BRAND_FULL, EXPLORER, IS_LIVE, inkChain } from '../config'
 import { short } from '../lib/format'
 import { useWallet } from '../lib/wallet'
 import { useTvl } from '../lib/tvl'
@@ -37,7 +37,7 @@ export function Header() {
       </div>
       <header className="header">
         <div className="wrap header-in">
-          <Link to="/" aria-label={`${BRAND} home`}><Logo /></Link>
+          <Link to="/" aria-label={`${BRAND_FULL} home`}><Logo /></Link>
           <nav className="nav">
             {NAV.map(([to, label]) => (
               <NavLink key={to} to={to} className={({ isActive }) => (isActive ? 'active' : '')}>{label}</NavLink>
