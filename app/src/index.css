@@ -276,6 +276,7 @@ a.tr:hover { background: #FBFAFE; }
 .picker-menu button.on { background: var(--soft); font-weight: 650; }
 .swap-selects .picker:last-child .picker-menu { left: auto; right: 0; }
 .swap-flip { align-self: center; width: 36px; height: 36px; border-radius: 999px; border: 1px solid var(--line); background: var(--soft); font-size: 13px; }
+.swap-flip:disabled { opacity: .4; cursor: not-allowed; }
 .quotes { display: flex; flex-direction: column; gap: 8px; }
 .quote { text-align: left; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: #fff; display: flex; flex-direction: column; gap: 3px; }
 .quote.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }

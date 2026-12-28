@@ -68,7 +68,7 @@ export function ActionPanel({ m, initial = 'borrow' }: { m: MarketState; initial
 
   const curCol = pos?.collateral ?? 0n
   const curDebt = pos?.borrowAssets ?? 0n
-  const nextCol = tab === 'borrow' ? curCol + a : tab === 'withdraw' ? curCol - a : curCol
+  const nextCol = tab === 'borrow' ? curCol + a : tab === 'withdraw' ? (a > curCol ? 0n : curCol - a) : curCol
   const nextDebt = tab === 'borrow' ? curDebt + b : tab === 'repay' ? (a > curDebt ? 0n : curDebt - a) : curDebt
   const maxB = maxBorrowable(m, nextCol)
   const hf = healthFactor(m, nextCol, nextDebt)
@@ -215,6 +215,7 @@ export function ActionPanel({ m, initial = 'borrow' }: { m: MarketState; initial
         )}
       </dl>
 
+      {tab === 'withdraw' && a > maxFor && <p className="err">Amount exceeds what you can withdraw ({fmtAmt(maxFor, col.decimals)} {col.symbol}).</p>}
       <button className="btn btn-dark btn-block" disabled={!!address && (!!invalid || !!step)} onClick={run}>
         {step || (!address ? 'Connect wallet' : invalid || label)}
       </button>
