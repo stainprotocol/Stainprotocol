@@ -108,7 +108,7 @@ export function Stake() {
                 <button className="link" onClick={() => setAmt(formatUnits(max, dec))}>Max {fmtAmt(max, dec, 2)}</button>
               </div>
               <div className="field-in">
-                <input inputMode="decimal" placeholder="0.00" value={amt} onChange={(e) => setAmt(e.target.value.replace(/[^0-9.]/g, ''))} />
+                <input inputMode="decimal" placeholder="0.00" value={amt} onChange={(e) => setAmt(e.target.value.replace(',', '.').replace(/[^0-9.]/g, ''))} />
                 <span className="field-tok">{sym}</span>
               </div>
             </label>
