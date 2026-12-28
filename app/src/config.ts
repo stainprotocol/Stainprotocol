@@ -33,7 +33,7 @@ const COPY: Record<string, { oracleLabel: string; blurb: string }> = {
 
 export const MARKETS: MarketConfig[] = BASE.map((m) => ({ key: m.key, collateral: m.collateral, loan: LOAN, lltv: m.lltv, oracle: oracleOf(m.key), ...COPY[m.key] }))
 
-export const SOCIAL = { x: '', github: '' }
+export const SOCIAL = { x: 'https://x.com/StainProtocol', github: '' }
 
 /** Empty until the workers are deployed; everything that needs them stays hidden. */
 export const API_URL: string = import.meta.env.VITE_API_URL ?? ''

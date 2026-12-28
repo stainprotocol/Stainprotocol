@@ -240,3 +240,88 @@ export function InkEdge() {
     </div>
   )
 }
+
+const SPARK_COLORS = ['177,141,249', '139,92,246', '196,170,255', '120,90,230', '255,170,120', '255,214,170']
+
+/** Drifting, twinkling purple specks behind the dark landing page. */
+export function Starfield() {
+  const canvas = useRef<HTMLCanvasElement>(null)
+
+  useEffect(() => {
+    const cv = canvas.current, ctx = cv?.getContext('2d')
+    if (!cv || !ctx) return
+    const still = reduced()
+    type Spark = { x: number; y: number; r: number; vx: number; vy: number; tw: number; ph: number; c: string; glow: boolean }
+    let sparks: Spark[] = []
+    let w = 0, h = 0, raf = 0, last = performance.now()
+
+    const spawn = (y?: number): Spark => {
+      const glow = Math.random() < 0.08
+      return {
+        x: Math.random() * w,
+        y: y ?? Math.random() * h,
+        r: glow ? 1.6 + Math.random() * 2.4 : 0.4 + Math.random() * 1.3,
+        vx: (Math.random() - 0.3) * 9,
+        vy: -(3 + Math.random() * 14),
+        tw: 0.6 + Math.random() * 2.2,
+        ph: Math.random() * Math.PI * 2,
+        c: SPARK_COLORS[Math.random() < 0.12 ? 4 + Math.floor(Math.random() * 2) : Math.floor(Math.random() * 4)],
+        glow,
+      }
+    }
+    const resize = () => {
+      const dpr = Math.min(2, window.devicePixelRatio)
+      w = window.innerWidth; h = window.innerHeight
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr)
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      const n = Math.min(260, Math.round((w * h) / 6500))
+      sparks = Array.from({ length: n }, () => spawn())
+      if (still) draw(last)
+    }
+    const draw = (now: number) => {
+      const dt = Math.min(0.05, (now - last) / 1000)
+      last = now
+      const t = now / 1000
+      ctx.clearRect(0, 0, w, h)
+      ctx.globalCompositeOperation = 'lighter'
+      for (const s of sparks) {
+        if (!still) {
+          s.x += s.vx * dt; s.y += s.vy * dt
+          if (s.y < -10 || s.x < -10 || s.x > w + 10) Object.assign(s, spawn(h + 5))
+        }
+        const a = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(t * s.tw + s.ph)) ** 3
+        if (s.glow) {
+          const g = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 4)
+          g.addColorStop(0, `rgba(${s.c},${a * 0.9})`)
+          g.addColorStop(1, `rgba(${s.c},0)`)
+          ctx.fillStyle = g
+          ctx.beginPath(); ctx.arc(s.x, s.y, s.r * 4, 0, Math.PI * 2); ctx.fill()
+        }
+        ctx.fillStyle = `rgba(${s.c},${a})`
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill()
+      }
+      if (!still) raf = requestAnimationFrame(draw)
+    }
+    const vis = () => {
+      cancelAnimationFrame(raf)
+      last = performance.now()
+      if (!document.hidden && !still) raf = requestAnimationFrame(draw)
+    }
+    resize()
+    vis()
+    window.addEventListener('resize', resize)
+    document.addEventListener('visibilitychange', vis)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('resize', resize)
+      document.removeEventListener('visibilitychange', vis)
+    }
+  }, [])
+
+  return (
+    <div className="starfield" aria-hidden>
+      <div className="nebula" />
+      <canvas ref={canvas} />
+    </div>
+  )
+}

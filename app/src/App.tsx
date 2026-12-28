@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
-import { useInkHover, useReveal } from './components/Motion'
+import { Starfield, useInkHover, useReveal } from './components/Motion'
 import { WalletModal } from './components/WalletModal'
 import { Faq } from './pages/Faq'
 import { Home } from './pages/Home'
@@ -25,6 +25,7 @@ export default function App() {
   useInkHover()
   return (
     <>
+      <Starfield />
       <Header />
       <main key={pathname.split('/')[1]} className="page-in">
         <Suspense fallback={null}>
