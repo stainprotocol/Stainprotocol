@@ -30,7 +30,15 @@ export function WalletModal() {
     </button>
   )
   const mobile = /Android|iPhone|iPad/i.test(navigator.userAgent)
-  const here = encodeURIComponent(location.host + location.pathname)
+  const url = location.href
+  const u = encodeURIComponent(url)
+  const OPEN = [
+    ['MetaMask', `https://metamask.app.link/dapp/${url.replace(/^https?:\/\//, '')}`, '/wallets/metamask.png'],
+    ['OKX Wallet', `https://www.okx.com/download?deeplink=${encodeURIComponent(`okx://wallet/dapp/url?dappUrl=${u}`)}`, '/wallets/okx.png'],
+    ['Trust Wallet', `https://link.trustwallet.com/open_url?coin_id=60&url=${u}`, '/wallets/trust.png'],
+    ['Bitget Wallet', `https://bkcode.vip?action=dapp&url=${u}`, '/wallets/bitget.png'],
+    ['Coinbase Wallet', `https://go.cb-w.com/dapp?cb_url=${u}`, '/wallets/coinbase.png'],
+  ]
   return (
     <div className="modal-bg" onClick={closePicker}>
       <div className="modal" onClick={(e) => e.stopPropagation()}>
@@ -51,12 +59,10 @@ export function WalletModal() {
         ) : (
           <div className="wallet-empty">
             {wc && <div className="wallet-list" style={{ marginBottom: 12 }}>{wc}</div>}
-            <p>No wallet extension found in this browser.</p>
+            <p>{mobile ? 'Open Stain inside your wallet app to connect.' : 'No wallet extension found in this browser.'}</p>
             {mobile ? (
               <div className="wallet-list">
-                <a className="wallet-item" href={`https://metamask.app.link/dapp/${here}`}><Icon src="/wallets/metamask.png" /><span>Open in MetaMask</span></a>
-                <a className="wallet-item" href={`https://link.trustwallet.com/open_url?url=${encodeURIComponent(location.href)}`}><Icon src="/wallets/trust.png" /><span>Open in Trust Wallet</span></a>
-                <a className="wallet-item" href={`okx://wallet/dapp/url?dappUrl=${encodeURIComponent(location.href)}`}><Icon src="/wallets/okx.png" /><span>Open in OKX Wallet</span></a>
+                {OPEN.map(([n, href, i]) => <a key={n} className="wallet-item" href={href}><Icon src={i} /><span>Open in {n}</span></a>)}
               </div>
             ) : (
               <div className="wallet-list">
