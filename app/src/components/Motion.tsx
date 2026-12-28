@@ -177,7 +177,7 @@ export function HeroStain() {
     <div className="stain" ref={root} aria-hidden>
       <canvas ref={canvas} />
       {[0, 1, 2, 3].map((i) => <i key={i} className={`speck s${i}`} />)}
-      {FLOATERS.map((t, i) => <span key={t} className={`blot-tok b${i}`}><span><TokenIcon t={t} size={i === 0 ? 64 : 46} /></span></span>)}
+      {FLOATERS.map((t, i) => <span key={t} className={`blot-tok b${i}`}><span><TokenIcon t={t} size={46} /></span></span>)}
       <span className="blot-tok b5"><span><img className="tok stain-tok" src="/logo.png" width={46} height={46} alt="" /></span></span>
     </div>
   )
