@@ -12,6 +12,9 @@ import { useWallet } from '../lib/wallet'
 const STAKING = (DEPLOY.staking || '') as Address | ''
 const WEEK = 7n * 86400n
 
+/** A single comma with no dot is a decimal comma ("1,5"); otherwise commas are thousands separators. */
+const cleanAmount = (v: string) => (v.includes('.') || v.split(',').length > 2 ? v.replace(/,/g, '') : v.replace(',', '.')).replace(/[^0-9.]/g, '')
+
 type State = { symbol: string; decimals: number; total: bigint; weekly: bigint; ends: number; staked: bigint; earned: bigint; wallet: bigint }
 
 const HOW = [
@@ -108,7 +111,7 @@ export function Stake() {
                 <button className="link" onClick={() => setAmt(formatUnits(max, dec))}>Max {fmtAmt(max, dec, 2)}</button>
               </div>
               <div className="field-in">
-                <input inputMode="decimal" placeholder="0.00" value={amt} onChange={(e) => setAmt(e.target.value.replace(',', '.').replace(/[^0-9.]/g, ''))} />
+                <input inputMode="decimal" placeholder="0.00" value={amt} onChange={(e) => setAmt(cleanAmount(e.target.value))} />
                 <span className="field-tok">{sym}</span>
               </div>
             </label>
