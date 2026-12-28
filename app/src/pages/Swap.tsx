@@ -205,7 +205,7 @@ export function Swap() {
           )}
           {svm && <p className="fine">{sol ? <>Paying from Phantom {sol.slice(0, 4)}…{sol.slice(-4)}. Funds arrive at your connected EVM wallet on {tc.name}.</> : 'Bridging from Solana uses Phantom to pay and your connected EVM wallet to receive.'}</p>}
           {!loading && !q && qErr && <p className="err">No route for this amount or pair. Try a larger amount or another token.</p>}
-          {q && <p className="fine">Minimum received {fmtAmt(q.toAmountMin, tt.decimals)} {tt.symbol}{q.toAmount > 0n && q.toAmountMin < q.toAmount ? ` (${(Number((q.toAmount - q.toAmountMin) * 10000n / q.toAmount) / 100).toFixed(2)}% max slippage)` : ''}.</p>}
+          {q && <p className="fine">Minimum received {fmtAmt(q.toAmountMin, tt.decimals)} {tt.symbol}{q.toAmount > 0n && q.toAmountMin < q.toAmount ? ` (${(Number(((q.toAmount - q.toAmountMin) * 10000n + q.toAmount / 2n) / q.toAmount) / 100).toFixed(2)}% max slippage)` : ''}.</p>}
 
           <button className="btn btn-dark wide" disabled={Boolean(invalid) || Boolean(step)} onClick={run}>
             {step || (!address ? 'Connect wallet' : svm && !sol ? 'Connect Phantom' : invalid ?? (fromChain === toChain ? 'Swap' : 'Bridge'))}
