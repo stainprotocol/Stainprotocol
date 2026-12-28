@@ -10,6 +10,8 @@
     "wnvdax": "0x573f8C1C34C0243f0FC05A1233D317741b9993eB",
     "wspyx": "0x07BD9B6EfaEc9EF5047C290F40FF8C6F9149F4f3"
   },
+  "stainToken": "",
+  "staking": "",
   "startBlock": 64913509,
   "vault": "0xa98DB8cdF273065a4F6F05706c024FD5aa9C3Fe3",
   "vaultStocks": "0x6BDB30209479F0D6517f62d317Dbd379b2e55B32"

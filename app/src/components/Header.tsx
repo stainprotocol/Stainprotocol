@@ -12,6 +12,7 @@ const NAV = [
   ['/borrow', 'Borrow'],
   ['/portfolio', 'Portfolio'],
   ['/swap', 'Swap'],
+  ['/stake', 'Stake'],
   ['/stats', 'Stats'],
   ['/docs', 'Docs'],
   ['/faq', 'FAQ'],

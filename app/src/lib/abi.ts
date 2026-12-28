@@ -52,3 +52,18 @@ export const leverageAbi = parseAbi([
   'function open(MarketParams mp, uint256 collIn, uint256 borrow, address[] path, uint256 minCollOut) payable',
   'function close(MarketParams mp, uint256 flashAmount, uint256 sellColl, address[] path, uint256 minLoanOut)',
 ])
+
+export const stakingAbi = parseAbi([
+  'function stakingToken() view returns (address)',
+  'function totalSupply() view returns (uint256)',
+  'function balanceOf(address) view returns (uint256)',
+  'function earned(address) view returns (uint256)',
+  'function rewardRate() view returns (uint256)',
+  'function periodFinish() view returns (uint256)',
+  'function stake(uint256 amount)',
+  'function withdraw(uint256 amount)',
+  'function getReward()',
+  'function exit()',
+])
+
+export const tokenMetaAbi = parseAbi(['function symbol() view returns (string)', 'function decimals() view returns (uint8)'])
