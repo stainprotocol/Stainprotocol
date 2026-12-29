@@ -50,6 +50,8 @@ type Deployments = {
   leverage: Addr | ''
   oracles: Record<string, Addr | ''>
   startBlock: number
+  stainToken?: Addr | ''
+  staking?: Addr | ''
 }
 export const DEPLOY = deployments as Deployments
 export const IS_LIVE = Boolean(DEPLOY.morpho)

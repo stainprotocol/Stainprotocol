@@ -138,7 +138,7 @@ export function HeroStain() {
       ctx.fillStyle = color
       const path = inkPath(balls)
       // Small drops are only a few cells wide, so lay a true circle over each.
-      for (const [x, y, r] of balls) { path.moveTo(x + r, y); path.arc(x, y, r, 0, Math.PI * 2) }
+      for (const [x, y, r] of balls) if (r > 0) { path.moveTo(x + r, y); path.arc(x, y, r, 0, Math.PI * 2) }
       ctx.fill(path)
       el.style.setProperty('--px', ((at.x - home.x) / 300).toFixed(3))
       el.style.setProperty('--py', ((at.y - home.y) / 210).toFixed(3))
@@ -177,7 +177,8 @@ export function HeroStain() {
     <div className="stain" ref={root} aria-hidden>
       <canvas ref={canvas} />
       {[0, 1, 2, 3].map((i) => <i key={i} className={`speck s${i}`} />)}
-      {FLOATERS.map((t, i) => <span key={t} className={`blot-tok b${i}`}><span><TokenIcon t={t} size={i === 0 ? 64 : 46} /></span></span>)}
+      {FLOATERS.map((t, i) => <span key={t} className={`blot-tok b${i}`}><span><TokenIcon t={t} size={46} /></span></span>)}
+      <span className="blot-tok b5"><span><img className="tok stain-tok" src="/logo.png" width={46} height={46} alt="" /></span></span>
     </div>
   )
 }

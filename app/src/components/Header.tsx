@@ -8,10 +8,11 @@ import { fmtCompactUsd, fmtUsd } from '../lib/format'
 import { Logo } from './Logo'
 
 const NAV = [
-  ['/earn', 'Earn'],
-  ['/borrow', 'Borrow'],
   ['/portfolio', 'Portfolio'],
   ['/swap', 'Swap'],
+  ['/earn', 'Earn'],
+  ['/stake', 'Stake'],
+  ['/borrow', 'Borrow'],
   ['/stats', 'Stats'],
   ['/docs', 'Docs'],
   ['/faq', 'FAQ'],

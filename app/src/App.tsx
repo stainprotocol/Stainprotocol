@@ -16,6 +16,7 @@ const Market = lazy(() => import('./pages/Market').then((m) => ({ default: m.Mar
 const NotFound = lazy(() => import('./pages/NotFound').then((m) => ({ default: m.NotFound })))
 const Portfolio = lazy(() => import('./pages/Portfolio').then((m) => ({ default: m.Portfolio })))
 const Stats = lazy(() => import('./pages/Stats').then((m) => ({ default: m.Stats })))
+const Stake = lazy(() => import('./pages/Stake').then((m) => ({ default: m.Stake })))
 const Risk = lazy(() => import('./pages/Risk').then((m) => ({ default: m.Risk })))
 
 export default function App() {
@@ -35,6 +36,7 @@ export default function App() {
           <Route path="/borrow" element={<Borrow />} />
           <Route path="/market/:key" element={<Market />} />
           <Route path="/portfolio" element={<Portfolio />} />
+          <Route path="/stake" element={<Stake />} />
           <Route path="/stats" element={<Stats />} />
           <Route path="/risk" element={<Risk />} />
           <Route path="/docs" element={<Docs />} />
