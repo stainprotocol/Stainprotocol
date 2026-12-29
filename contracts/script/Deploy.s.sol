@@ -67,9 +67,10 @@ contract Deploy is Script {
         core[1] = Listing("kbtc", C.KBTC, C.BTC_USD, 8, 0.77e18, 50_000e6);
         core[2] = Listing("khype", C.KHYPE, C.HYPE_USD, 18, 0.625e18, 2_000e6);
 
-        Listing[] memory stocks = new Listing[](2);
+        Listing[] memory stocks = new Listing[](3);
         stocks[0] = Listing("wspyx", C.WSPYX, C.WSPYX_USD, 18, 0.625e18, 1_500e6);
         stocks[1] = Listing("wnvdax", C.WNVDAX, C.WNVDAX_USD, 18, 0.625e18, 500e6);
+        stocks[2] = Listing("wqqqx", C.WQQQX, C.WQQQX_USD, 18, 0.625e18, 1_000e6);
 
         vm.startBroadcast();
         (, owner,) = vm.readCallers();

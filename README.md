@@ -1,6 +1,6 @@
 # Stain Protocol
 
-A lending market on [Ink](https://inkonchain.com) (chain ID 57073), built on the official Morpho Blue deployment. Lenders supply USDT0. Borrowers post ETH, kBTC, kHYPE, wSPYx or wNVDAx.
+A lending market on [Ink](https://inkonchain.com) (chain ID 57073), built on the official Morpho Blue deployment. Lenders supply USDT0. Borrowers post ETH, kBTC, kHYPE, wSPYx, wQQQx or wNVDAx.
 
 **Status:** tested on a fork of Ink. Nothing is deployed to mainnet yet.
 

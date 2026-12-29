@@ -26,7 +26,7 @@ const PAGES: Page[] = [
     sections: [
       { id: 'parts', title: 'What it is made of', body: <Rows rows={[
         ['Morpho Blue', 'The official contract on Ink. It holds every market, and nobody can change a market once it exists.'],
-        ['Two vaults', <><b>Core</b> lends against ETH, kBTC and a little kHYPE. <b>Stocks</b> lends against wSPYx and wNVDAx.</>],
+        ['Two vaults', <><b>Core</b> lends against ETH, kBTC and a little kHYPE. <b>Stocks</b> lends against wSPYx, wQQQx and wNVDAx.</>],
         [`${BRAND} code`, 'A liquidator and a leverage router. Both are new and unaudited.'],
       ]} /> },
       { id: 'isolated', title: 'Isolated markets', body: <p>Each collateral has its own market. If a loan goes bad, only lenders in that market share the loss. A vault depositor is exposed to every market the vault lends to, up to its cap.</p> },
@@ -53,7 +53,7 @@ const PAGES: Page[] = [
     sections: [
       { id: 'vaults', title: 'Vaults', body: <Grid head={['Market', 'Vault', 'Cap']} rows={[
         ['WETH', 'Core', '125,000 USDT0'], ['kBTC', 'Core', '50,000 USDT0'], ['kHYPE', 'Core', '2,000 USDT0'],
-        ['wSPYx', 'Stocks', '1,500 USDT0'], ['wNVDAx', 'Stocks', '500 USDT0'],
+        ['wSPYx', 'Stocks', '1,500 USDT0'], ['wNVDAx', 'Stocks', '500 USDT0'], ['wQQQx', 'Stocks', '1,000 USDT0'],
       ]} /> },
       { id: 'yield', title: 'Yield', body: <p>Supply APY = borrow APY × utilization × (1 − fee). With no borrowers it is 0%.</p> },
       { id: 'withdraw', title: 'Withdrawing', body: <p>You can withdraw any USDT0 that is not lent out. When a market is fully borrowed, you wait for repayments or new lenders.</p> },

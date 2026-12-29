@@ -21,6 +21,7 @@ export const TOKENS = {
   kHYPE: { symbol: 'kHYPE', name: 'Kraken Wrapped HYPE', address: '0xAd09Cd20e513E4d8cB78036F77Ab9AfdE8555929', decimals: 18, color: '#0F3933', kind: 'Crypto' },
   wSPYx: { symbol: 'wSPYx', name: 'Wrapped SP500 xStock', address: '0xE7E553Cd128F0011777323A0b44a7b96EA1CB540', decimals: 18, color: '#B3202A', kind: 'Stocks' },
   wNVDAx: { symbol: 'wNVDAx', name: 'Wrapped NVIDIA xStock', address: '0xa8ddb5Cd96b5222AFe198316E9A57CAA642850D5', decimals: 18, color: '#76B900', kind: 'Stocks' },
+  wQQQx: { symbol: 'wQQQx', name: 'Wrapped Nasdaq xStock', address: '0x4C1AE29c159838fC1b224636E28E086EB69101f7', decimals: 18, color: '#0092BC', kind: 'Stocks' },
   USDC: { symbol: 'USDC', name: 'USD Coin', address: '0x2D270e6886d130D724215A266106e6832161EAEd', decimals: 6, color: '#2775CA', kind: 'Stable' },
   USDG: { symbol: 'USDG', name: 'Global Dollar', address: '0xe343167631d89B6Ffc58B88d6b7fB0228795491D', decimals: 6, color: '#3A3A3A', kind: 'Stable' },
 } as const satisfies Record<string, { symbol: string; name: string; address: Addr; decimals: number; color: string; kind: 'Stable' | 'Crypto' | 'Stocks' }>
@@ -63,10 +64,11 @@ export const MARKETS = [
   { key: 'khype', collateral: 'kHYPE', lltv: 625000000000000000n, exit: [{ v4: { currency0: TOKENS.USDC.address, currency1: TOKENS.kHYPE.address, fee: 2500, tickSpacing: 25, hooks: ZERO } }, { v3: POOLS.USDC_USDT0 }] },
   { key: 'wspyx', collateral: 'wSPYx', lltv: 625000000000000000n, exit: [stockHop(TOKENS.USDG.address, TOKENS.wSPYx.address), { v3: POOLS.USDG_USDT0 }] },
   { key: 'wnvdax', collateral: 'wNVDAx', lltv: 625000000000000000n, exit: [stockHop(TOKENS.wNVDAx.address, TOKENS.wSPYx.address), stockHop(TOKENS.USDG.address, TOKENS.wSPYx.address), { v3: POOLS.USDG_USDT0 }] },
+  { key: 'wqqqx', collateral: 'wQQQx', lltv: 625000000000000000n, exit: [stockHop(TOKENS.wQQQx.address, TOKENS.USDG.address), { v3: POOLS.USDG_USDT0 }] },
 ] satisfies { key: string; collateral: TokenKey; lltv: bigint; exit: Hop[] }[]
 
 export const oracleOf = (key: string): Addr => DEPLOY.oracles[key] || ZERO
 export const VAULTS = [
   { key: 'core', address: DEPLOY.vault, label: 'Core USDT0', tag: 'Flagship', blurb: 'Lends against ETH, kBTC and a small kHYPE allocation.' },
-  { key: 'stocks', address: DEPLOY.vaultStocks, label: 'Stocks USDT0', tag: 'Higher risk', blurb: 'Lends against tokenized S&P 500 and NVIDIA. Small caps, weekend price gaps.' },
+  { key: 'stocks', address: DEPLOY.vaultStocks, label: 'Stocks USDT0', tag: 'Higher risk', blurb: 'Lends against tokenized S&P 500, Nasdaq 100 and NVIDIA. Small caps, weekend price gaps.' },
 ] as const

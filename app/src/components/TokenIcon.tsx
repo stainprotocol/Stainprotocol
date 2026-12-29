@@ -12,6 +12,7 @@ const LOCAL: Record<string, string> = {
   kHYPE: '/tokens/khype.png',
   wSPYx: '/tokens/wspyx.png',
   wNVDAx: '/tokens/wnvdax.png',
+  wQQQx: '/tokens/wqqqx.png',
   HYPE: '/tokens/hype.svg',
   SOL: '/tokens/sol.png',
   AVAX: '/tokens/avax.png',
