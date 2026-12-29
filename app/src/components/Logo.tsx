@@ -14,7 +14,6 @@ export const LogoMark = forwardRef<SVGSVGElement, { size?: number }>(function Lo
 export function Logo() {
   const mark = useRef<SVGSVGElement>(null)
   const spin = () => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
     mark.current?.animate([{ rotate: '0deg' }, { rotate: '360deg' }], { duration: 700, easing: 'cubic-bezier(.5,0,.2,1)' })
   }
   return (
