@@ -22,6 +22,8 @@ interface IVaultW {
     function setSupplyQueue(Id[] calldata) external;
     function config(Id) external view returns (uint184 cap, bool enabled, uint64 removableAt);
     function withdrawQueueLength() external view returns (uint256);
+    function supplyQueueLength() external view returns (uint256);
+    function supplyQueue(uint256) external view returns (Id);
 }
 
 /// @dev Lists wQQQx on the live Stocks vault on an Ink fork, then borrows, repays and liquidates against it.
@@ -35,6 +37,7 @@ contract AddWqqqxTest is Test {
     address constant OWNER = 0xb291F38041a96cD26fa8eC88F9aF58697c6922AF;
     address constant USDG_USDT0 = 0x31826a86cD62c6FA12A0a8441eC4C8BCfeE8A453;
     address constant STOCK_HOOK = 0xe449E013004DB4a5681E9622ca10c5Ba0eA610cc;
+    address constant ORACLE = 0xD14BD5467312b046De8334a57B60Ba134D5E4F91;
 
     address lender = makeAddr("lender");
     address borrower = makeAddr("borrower");
@@ -42,17 +45,29 @@ contract AddWqqqxTest is Test {
 
     function setUp() public {
         vm.createSelectFork(vm.envOr("FORK_RPC", string("https://rpc-qnd.inkonchain.com")));
-        vm.setEnv("TOKEN", vm.toString(C.WQQQX));
-        vm.setEnv("FEED", vm.toString(C.WQQQX_USD));
-        vm.setEnv("DECIMALS", "18");
-        vm.setEnv("LLTV", "625000000000000000");
-        mp = new AddMarket().run();
+        mp = MarketParams(C.USDT0, C.WQQQX, ORACLE, C.IRM, 0.625e18);
+        if (ORACLE.code.length == 0) {
+            vm.setEnv("TOKEN", vm.toString(C.WQQQX));
+            vm.setEnv("FEED", vm.toString(C.WQQQX_USD));
+            vm.setEnv("DECIMALS", "18");
+            vm.setEnv("LLTV", "625000000000000000");
+            assertEq(new AddMarket().run().oracle, ORACLE);
+        }
         uint256 n = STOCKS.withdrawQueueLength();
         vm.prank(OWNER);
         STOCKS.submitCap(mp, 1_000e6);
         vm.warp(block.timestamp + 1 days);
         STOCKS.acceptCap(mp);
         assertEq(STOCKS.withdrawQueueLength(), n + 1);
+
+        // acceptCap only adds to the withdraw queue; the allocator must append the market to the supply queue.
+        uint256 len = STOCKS.supplyQueueLength();
+        Id[] memory q = new Id[](len + 1);
+        for (uint256 i; i < len; ++i) q[i] = STOCKS.supplyQueue(i);
+        q[len] = mp.id();
+        vm.prank(BOT);
+        STOCKS.setSupplyQueue(q);
+        assertEq(Id.unwrap(STOCKS.supplyQueue(len)), Id.unwrap(mp.id()));
     }
 
     function test_listing() public view {
