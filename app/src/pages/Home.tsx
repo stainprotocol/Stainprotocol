@@ -8,7 +8,7 @@ import { useTvl } from '../lib/tvl'
 import { FaqList } from './Faq'
 
 const ROADMAP = [
-  ['Live', 'Core', ['Earn USDT0 in Core and Stocks vaults', 'Borrow USDT0 against ETH, kBTC, kHYPE, S&P 500 and NVIDIA', 'Leverage router', 'Swap & bridge to Ink', 'Mobile wallet support']],
+  ['Live', 'Core', ['Earn USDT0 in Core and Stocks vaults', 'Borrow USDT0 against ETH, kBTC, kHYPE, S&P 500, Nasdaq 100 and NVIDIA', 'Leverage router', 'Swap & bridge to Ink', 'Mobile wallet support']],
   ['Next', 'Liquidity', ['Automated liquidation bot', 'Vault rebalancing across all 5 markets', 'Seed USDT0 liquidity', 'WalletConnect']],
   ['Soon', '$STAIN', ['$STAIN token launch', 'Staking goes live', 'USDT0 rewards for stakers from protocol revenue']],
   ['Later', 'Growth', ['Higher vault caps as liquidity grows', 'More collateral markets on Ink', 'Independent audit of the liquidator and leverage router']],
@@ -24,7 +24,7 @@ export function Home() {
       <section className="hero wrap">
         <div className="hero-copy">
           <h1 className="serif hero-title"><Words text="Borrow against crypto and stocks on Ink" /></h1>
-          <p className="lead">Post ETH, kBTC, kHYPE, tokenized S&P 500 or tokenized NVIDIA and draw USDT0. Lenders supply the USDT0 and earn the interest.</p>
+          <p className="lead">Post ETH, kBTC, kHYPE, tokenized S&P 500, Nasdaq 100 or NVIDIA and draw USDT0. Lenders supply the USDT0 and earn the interest.</p>
           <div className="row gap mt">
             <Link to="/borrow" className="btn btn-dark">See markets</Link>
             <Link to="/earn" className="btn btn-ghost">Lend USDT0</Link>
@@ -65,7 +65,7 @@ export function Home() {
           <p className="muted">Two vaults spread deposits across the markets. Pick the one whose collateral you are willing to lend against.</p>
           <div className="price-list">
             <Link to="/earn" className="price-row vault-line"><span><b>Core</b><small className="muted">ETH, kBTC and a small kHYPE allocation</small></span></Link>
-            <Link to="/earn" className="price-row vault-line"><span><b>Stocks</b><small className="muted">wSPYx and wNVDAx, small caps, higher risk</small></span></Link>
+            <Link to="/earn" className="price-row vault-line"><span><b>Stocks</b><small className="muted">wSPYx, wQQQx and wNVDAx, small caps, higher risk</small></span></Link>
           </div>
           <ul className="lend-facts">
             <li><b>Paid by borrowers</b><span className="muted small">Interest accrues every block</span></li>

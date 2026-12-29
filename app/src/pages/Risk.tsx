@@ -6,7 +6,7 @@ const lif = (lltv: number) => Math.min(1.15, 1 / (1 - 0.3 * (1 - lltv))) - 1
 
 const RISKS: [string, string, string][] = [
   ['Liquidation', 'CORE', 'If your collateral falls until your debt crosses the liquidation LTV, anyone can repay your loan and take collateral worth that amount plus a fixed bonus. Portfolio shows your health factor and warns you below 1.15.'],
-  ['Weekend gaps in stocks', 'HIGH', 'The wSPYx and wNVDAx feeds update around the clock on weekdays and stop on weekends. The market keeps using Friday’s price until trading resumes. If a stock opens far lower, loans can be underwater before anyone can liquidate them, and stock lenders carry that loss.'],
+  ['Weekend gaps in stocks', 'HIGH', 'The wSPYx, wQQQx and wNVDAx feeds update around the clock on weekdays and stop on weekends. The market keeps using Friday’s price until trading resumes. If a stock opens far lower, loans can be underwater before anyone can liquidate them, and stock lenders carry that loss.'],
   ['Old prices', 'HIGH', 'Morpho’s Chainlink oracle does not check how old a price is. If a feed stops, borrowing and liquidation continue at the last value until it recovers.'],
   ['Thin exits', 'HIGH', 'Liquidators must sell seized collateral on Ink. The kHYPE and stock pools are small, so their vault caps are small too. In a fast fall the pools can empty, and liquidation stalls.'],
   ['Issuer control', 'DISCLOSED', 'xStocks, kBTC, kHYPE and USDT0 are issued by companies that can pause or block a token. That would freeze withdrawals or liquidations in the affected market.'],

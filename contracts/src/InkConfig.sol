@@ -17,6 +17,7 @@ library InkConfig {
     address internal constant KHYPE = 0xAd09Cd20e513E4d8cB78036F77Ab9AfdE8555929;
     address internal constant WSPYX = 0xE7E553Cd128F0011777323A0b44a7b96EA1CB540;
     address internal constant WNVDAX = 0xa8ddb5Cd96b5222AFe198316E9A57CAA642850D5;
+    address internal constant WQQQX = 0x4C1AE29c159838fC1b224636E28E086EB69101f7;
 
     address internal constant USDT_USD = 0x5aF168556BaA3Bd5c232261F7D7C662a2Ed0Db85;
     address internal constant ETH_USD = 0x963d5d3aD2Dfd3fe759d376fF62A0963176DBdF5;
@@ -24,4 +25,5 @@ library InkConfig {
     address internal constant HYPE_USD = 0x2185F386Dfe04BB0EfCCC3FDF55854E835dBD4F8;
     address internal constant WSPYX_USD = 0x713e7F6f38779DC38a64B26862f2CfF1C10cADbf;
     address internal constant WNVDAX_USD = 0x2328B6602e93d07f69099a8b120846409B9D3047;
+    address internal constant WQQQX_USD = 0x36E2BeFa7Ec599Bd30536c5F0f699818FDFE1Dd7;
 }

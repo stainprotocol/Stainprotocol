@@ -29,6 +29,7 @@ const COPY: Record<string, { oracleLabel: string; blurb: string }> = {
   khype: { oracleLabel: 'Chainlink HYPE/USD ÷ USDT/USD', blurb: 'Borrow USDT0 against kHYPE, HYPE wrapped by Kraken. Smaller cap, because the exit pool is thin.' },
   wspyx: { oracleLabel: 'Chainlink wSPYx/USD ÷ USDT/USD', blurb: 'Borrow USDT0 against the tokenized S&P 500. The price stops on weekends, so the market can open with a gap.' },
   wnvdax: { oracleLabel: 'Chainlink wNVDAx/USD ÷ USDT/USD', blurb: 'Borrow USDT0 against tokenized NVIDIA. The price stops on weekends, so the market can open with a gap.' },
+  wqqqx: { oracleLabel: 'Chainlink wQQQx/USD ÷ USDT/USD', blurb: 'Borrow USDT0 against the tokenized Nasdaq 100. The price stops on weekends, so the market can open with a gap.' },
 }
 
 export const MARKETS: MarketConfig[] = BASE.map((m) => ({ key: m.key, collateral: m.collateral, loan: LOAN, lltv: m.lltv, oracle: oracleOf(m.key), ...COPY[m.key] }))

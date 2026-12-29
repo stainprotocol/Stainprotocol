@@ -4,7 +4,7 @@ import { BRAND, BRAND_FULL, IS_LIVE } from '../config'
 const QA: [string, string][] = [
   [`What is ${BRAND_FULL}?`, `A lending market on Ink. Lenders supply USDT0 and earn interest. Borrowers post ETH, kBTC, kHYPE or tokenized stocks and borrow USDT0 against it. It runs on the official Morpho Blue contracts on Ink.`],
   ...(IS_LIVE ? [] : [['Can I use it now?', 'Not yet. The contracts are tested on a copy of Ink but not deployed, so this site shows live prices and planned markets only.'] as [string, string]]),
-  ['Can I borrow against stocks?', 'Yes, against wSPYx (S&P 500) and wNVDAx (NVIDIA). Both have small caps. Their price stops on weekends, so a loan can open on Monday already past its limit. Keep a wide buffer.'],
+  ['Can I borrow against stocks?', 'Yes, against wSPYx (S&P 500), wQQQx (Nasdaq 100) and wNVDAx (NVIDIA). All three have small caps. Their price stops on weekends, so a loan can open on Monday already past its limit. Keep a wide buffer.'],
   ['When can my position be liquidated?', 'When your debt passes the market’s liquidation LTV: 77% for ETH and kBTC, 62.5% for kHYPE and stocks. A liquidator repays the debt and takes collateral worth that amount plus a bonus. A health factor below 1.00 means the position can be liquidated.'],
   ['Where does the yield come from?', 'From borrowers. They pay interest on the USDT0 they borrow, and it goes to the lenders in the same market.'],
   ['How is the borrow rate set?', 'Morpho’s adaptive curve targets 90% utilization. Above that the rate climbs quickly. Below it the rate drifts down.'],
