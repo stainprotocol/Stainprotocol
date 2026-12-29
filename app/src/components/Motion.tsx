@@ -107,7 +107,7 @@ export function HeroStain() {
   useEffect(() => {
     const el = root.current, cv = canvas.current, ctx = cv?.getContext('2d')
     if (!el || !cv || !ctx) return
-    const still = reduced()
+    const still = false
     const color = getComputedStyle(el).getPropertyValue('--accent')
     const home = { x: 300, y: 205 }
     const at = { ...home }, to = { ...home }
@@ -250,7 +250,7 @@ export function Starfield() {
   useEffect(() => {
     const cv = canvas.current, ctx = cv?.getContext('2d')
     if (!cv || !ctx) return
-    const still = reduced()
+    const still = false
     type Spark = { x: number; y: number; r: number; vx: number; vy: number; tw: number; ph: number; c: string; glow: boolean }
     let sparks: Spark[] = []
     let w = 0, h = 0, raf = 0, last = performance.now()
