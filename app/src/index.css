@@ -306,7 +306,7 @@ a.tr:hover { background: #FBFAFE; }
 .field-in:focus-within { box-shadow: 0 0 0 4px rgba(63,31,196,.12); }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  *:not(.ticker-track):not(.nebula), *::before, *::after { animation: none !important; transition: none !important; }
 }
 
 .chart-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
@@ -440,7 +440,6 @@ a.tr:hover { background: #FBFAFE; }
   radial-gradient(ellipse 30% 25% at 30% 20%, rgba(70,40,160,.16), transparent 70%);
   filter: blur(20px); animation: nebula 26s ease-in-out infinite alternate; }
 @keyframes nebula { from { transform: translate3d(-2%, 1%, 0) scale(1); } to { transform: translate3d(2%, -2%, 0) scale(1.08); } }
-@media (prefers-reduced-motion: reduce) { .nebula { animation: none; } }
 
 html.dark { color-scheme: dark;
   --bg: #07050E; --ink: #F3EFFC; --mid: #BDB4D3; --mute: #8F86A8; --line: rgba(255,255,255,.1); --soft: rgba(255,255,255,.05);
