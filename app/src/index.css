@@ -91,6 +91,17 @@ h1, h2, h3 { margin: 0; font-weight: 600; }
 .steps, .faq-home { margin-top: 70px; }
 .steps h2, .faq-home h2 { font-size: 44px; }
 .faq-home .btn { margin-top: 18px; }
+.roadmap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 20px; }
+.road h3 { margin-top: 12px; }
+.road ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.road li { position: relative; padding-left: 20px; font-size: 14px; line-height: 1.45; color: var(--mid); }
+.road li::before { content: '○'; position: absolute; left: 0; color: var(--accent); }
+.road.done li::before { content: '✓'; color: var(--good); }
+.road-tag { display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--mid); }
+.road.done { border-color: color-mix(in srgb, var(--good) 45%, transparent); }
+.road.done .road-tag { background: var(--good); border-color: var(--good); color: #06130e; }
+.road.next { border-color: color-mix(in srgb, var(--accent) 60%, transparent); }
+.road.next .road-tag { background: var(--accent); border-color: var(--accent); color: #fff; }
 
 .page { padding-top: 44px; padding-bottom: 80px; min-height: 60vh; }
 .page.center { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; padding-top: 100px; }
@@ -207,6 +218,7 @@ a.tr:hover { background: #FBFAFE; }
   .mnav a { padding: 12px 0; font-size: 16px; border-bottom: 1px solid var(--line); }
   .hero { grid-template-columns: 1fr; padding-top: 32px; }
       .grid2, .grid3 { grid-template-columns: minmax(0, 1fr); }
+  .roadmap { grid-template-columns: 1fr 1fr; }
   .market-grid { grid-template-columns: minmax(0, 1fr); }
   .action { position: static; }
   .docs { grid-template-columns: 1fr; }
@@ -229,6 +241,7 @@ a.tr:hover { background: #FBFAFE; }
   .card.big { min-height: 0; padding: 22px; }
   .card.big h2 { font-size: 32px; }
   .steps h2, .faq-home h2 { font-size: 36px; }
+  .roadmap { grid-template-columns: minmax(0, 1fr); }
   .mini-stats b { font-size: 14px; }
   .mini-stats { grid-template-columns: 1fr 1fr; }
   .h2 { font-size: 28px; }

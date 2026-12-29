@@ -7,6 +7,13 @@ import { useProtocol } from '../lib/protocol'
 import { useTvl } from '../lib/tvl'
 import { FaqList } from './Faq'
 
+const ROADMAP = [
+  ['Live', 'Core', ['Earn USDT0 in Core and Stocks vaults', 'Borrow USDT0 against ETH, kBTC, kHYPE, S&P 500 and NVIDIA', 'Leverage router', 'Swap & bridge to Ink', 'Mobile wallet support']],
+  ['Next', 'Liquidity', ['Automated liquidation bot', 'Vault rebalancing across all 5 markets', 'Seed USDT0 liquidity', 'WalletConnect']],
+  ['Soon', '$STAIN', ['$STAIN token launch', 'Staking goes live', 'USDT0 rewards for stakers from protocol revenue']],
+  ['Later', 'Growth', ['Higher vault caps as liquidity grows', 'More collateral markets on Ink', 'Independent audit of the liquidator and leverage router']],
+] as const
+
 export function Home() {
   const { markets, prices, vaults } = useProtocol()
   const { tvl, supplied, borrowed, collateral, ready } = useTvl()
@@ -75,6 +82,19 @@ export function Home() {
           <div className="card"><h3>One market per collateral</h3><p className="muted">A loss in the NVIDIA market is shared by its lenders only. ETH lenders do not pay for it.</p></div>
           <div className="card"><h3>Chainlink prices</h3><p className="muted">Every market reads a Chainlink feed on Ink through Morpho’s own oracle contract.</p></div>
           <div className="card"><h3>Open liquidations</h3><p className="muted">When a loan passes its limit, anyone can repay it and take the collateral plus a bonus.</p></div>
+        </div>
+      </section>
+
+      <section className="wrap steps">
+        <h2 className="serif">Roadmap</h2>
+        <div className="roadmap">
+          {ROADMAP.map(([tag, title, items], i) => (
+            <div key={title} className={`card road${i === 0 ? ' done' : i === 1 ? ' next' : ''}`}>
+              <span className="road-tag">{tag}</span>
+              <h3>Phase {i + 1} · {title}</h3>
+              <ul>{items.map((x) => <li key={x}>{x}</li>)}</ul>
+            </div>
+          ))}
         </div>
       </section>
 
