@@ -31,6 +31,7 @@ type Ctx = {
 
 const WalletCtx = createContext<Ctx>(null as unknown as Ctx)
 const LS = 'stain.wallet'
+const LS_ADDRESS = 'stain.wallet.address'
 const PRIVY_ID = import.meta.env.VITE_PRIVY_APP_ID as string | undefined
 const Privy = lazy(() => import('./privy'))
 const oauthReturn = () => new URLSearchParams(location.search).has('privy_oauth_code')
@@ -80,6 +81,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     const last = localStorage.getItem(LS)
     return last === 'privy.embedded' || last === 'privy.external' ? last : undefined
   })
+  const [privyRestoreAddress] = useState(() => localStorage.getItem(LS_ADDRESS) ?? undefined)
   const [privyRequest, setPrivyRequest] = useState<PrivyRequest>()
   const [privyError, setPrivyError] = useState('')
   const requestId = useRef(0)
@@ -124,7 +126,10 @@ export function WalletProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!active?.provider.on) return
     const onAcc = (a: string[]) => {
-      if (!a?.[0]) { setAddress(undefined); setActive(undefined); localStorage.removeItem(LS) } else setAddress(a[0] as Address)
+      if (!a?.[0]) { setAddress(undefined); setActive(undefined); localStorage.removeItem(LS) } else {
+        setAddress(a[0] as Address)
+        if (active.rdns === 'privy.external') localStorage.setItem(LS_ADDRESS, a[0])
+      }
     }
     const onChain = (c: string) => setChainId(parseInt(c, 16))
     active.provider.on('accountsChanged', onAcc)
@@ -180,6 +185,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     setActive(w)
     setAddress(addr as Address)
     localStorage.setItem(LS, w.rdns)
+    localStorage.setItem(LS_ADDRESS, addr)
     setPickerOpen(false)
     ensureChain(w.provider).catch(() => { /* user can switch later */ })
       .then(() => w.provider.request({ method: 'eth_chainId' }))
@@ -235,7 +241,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
       {children}
       {PRIVY_ID && (privyRestore || privyRequest) && (
         <Suspense fallback={null}>
-          <Privy appId={PRIVY_ID} request={privyRequest} restore={privyRestore} onWallet={onPrivyWallet} onError={onPrivyError} />
+          <Privy appId={PRIVY_ID} request={privyRequest} restore={privyRestore} restoreAddress={privyRestoreAddress} onWallet={onPrivyWallet} onError={onPrivyError} />
         </Suspense>
       )}
     </WalletCtx.Provider>

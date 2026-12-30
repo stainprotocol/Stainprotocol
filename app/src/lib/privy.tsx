@@ -8,6 +8,7 @@ type Props = {
   appId: string
   request?: PrivyRequest
   restore?: PrivyRdns
+  restoreAddress?: string
   onWallet: (w: WalletInfo, address: string) => void
   onError: (message: string) => void
 }
@@ -26,7 +27,7 @@ async function toWalletInfo(w: BaseConnectedEthereumWallet): Promise<WalletInfo>
   }
 }
 
-function Bridge({ request, restore, onWallet, onError }: Omit<Props, 'appId'>) {
+function Bridge({ request, restore, restoreAddress, onWallet, onError }: Omit<Props, 'appId'>) {
   const { ready, authenticated } = usePrivy()
   const { wallets, ready: walletsReady } = useWallets()
   const { logout } = useLogout()
@@ -63,7 +64,9 @@ function Bridge({ request, restore, onWallet, onError }: Omit<Props, 'appId'>) {
     if (!walletsReady || !wanted.current) return
     const embedded = wanted.current === 'privy.embedded'
     if (embedded && !authenticated) return
-    const w = wallets.find((x) => (x.walletClientType === 'privy') === embedded)
+    const w = wallets.find((x) => embedded
+      ? x.walletClientType === 'privy'
+      : x.walletClientType !== 'privy' && x.address.toLowerCase() === restoreAddress?.toLowerCase())
     if (!w) return
     wanted.current = undefined
     toWalletInfo(w).then((i) => onWallet(i, w.address)).catch((e) => onError(e.message))
