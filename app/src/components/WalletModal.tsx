@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { BRAND } from '../config'
-import { WALLETCONNECT, useWallet, type WalletInfo } from '../lib/wallet'
+import { WALLETCONNECT, WC_ICON, useWallet, type WalletInfo } from '../lib/wallet'
 
 const INSTALL = [
   ['Rabby', 'https://rabby.io/', '/wallets/rabby.png'],
@@ -10,7 +10,7 @@ const INSTALL = [
 const Icon = ({ src }: { src: string }) => <img src={src} width={28} height={28} alt="" style={{ borderRadius: 8 }} />
 
 export function WalletModal() {
-  const { wallets: all, pickerOpen, closePicker, openPicker, connect } = useWallet()
+  const { wallets: all, pickerOpen, closePicker, openPicker, connect, privyLogin, privyConnect, privyError } = useWallet()
   const [err, setErr] = useState('')
   if (!pickerOpen) return null
   const wallets = all.filter((w) => w.rdns !== 'walletconnect')
@@ -28,6 +28,24 @@ export function WalletModal() {
       <span>WalletConnect</span>
       <small className="muted" style={{ marginLeft: 'auto' }}>QR / mobile</small>
     </button>
+  )
+  const viaPrivy = (
+    <>
+      {privyLogin && (
+        <button className="wallet-item" onClick={privyLogin}>
+          <span className="wallet-ph wallet-glyph">@</span>
+          <span>Email login</span>
+          <small className="muted" style={{ marginLeft: 'auto' }}>No wallet needed</small>
+        </button>
+      )}
+      {!wc && privyConnect && (
+        <button className="wallet-item" onClick={privyConnect}>
+          <Icon src={WC_ICON} />
+          <span>Mobile wallet</span>
+          <small className="muted" style={{ marginLeft: 'auto' }}>QR / mobile</small>
+        </button>
+      )}
+    </>
   )
   const mobile = /Android|iPhone|iPad/i.test(navigator.userAgent)
   const url = location.href
@@ -55,11 +73,12 @@ export function WalletModal() {
               </button>
             ))}
             {wc}
+            {viaPrivy}
           </div>
         ) : (
           <div className="wallet-empty">
-            {wc && <div className="wallet-list" style={{ marginBottom: 12 }}>{wc}</div>}
-            <p>{mobile ? 'Open Stain inside your wallet app to connect.' : 'No wallet extension found in this browser.'}</p>
+            {(wc || privyLogin) && <div className="wallet-list" style={{ marginBottom: 12 }}>{wc}{viaPrivy}</div>}
+            <p>{mobile ? 'Or open Stain inside your wallet app.' : 'No wallet extension found in this browser.'}</p>
             {mobile ? (
               <div className="wallet-list">
                 {OPEN.map(([n, href, i]) => <a key={n} className="wallet-item" href={href}><Icon src={i} /><span>Open in {n}</span></a>)}
@@ -71,7 +90,7 @@ export function WalletModal() {
             )}
           </div>
         )}
-        {err && <p className="err">{err}</p>}
+        {(err || privyError) && <p className="err">{err || privyError}</p>}
         <p className="fine">{BRAND} runs on Ink (chain 57073). Your wallet will be asked to add or switch to it.</p>
       </div>
     </div>
