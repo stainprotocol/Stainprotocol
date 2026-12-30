@@ -170,7 +170,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
 
   const askPrivy = useCallback((kind: PrivyRequest['kind']) => {
     setPrivyError('')
-    if (kind !== 'logout') setPickerOpen(false)
+    if (kind !== 'disconnect') setPickerOpen(false)
     setPrivyRequest({ id: ++requestId.current, kind })
   }, [])
 
