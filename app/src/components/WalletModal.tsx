@@ -34,7 +34,7 @@ export function WalletModal() {
       {privyLogin && (
         <button className="wallet-item" onClick={privyLogin}>
           <span className="wallet-ph wallet-glyph">@</span>
-          <span>Email login</span>
+          <span>Email or social login</span>
           <small className="muted" style={{ marginLeft: 'auto' }}>No wallet needed</small>
         </button>
       )}
