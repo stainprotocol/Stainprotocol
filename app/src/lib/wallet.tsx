@@ -8,8 +8,7 @@ import { publicClient } from './chain'
 export type EIP1193 = { request: (a: { method: string; params?: unknown[] }) => Promise<any>; on?: (e: string, f: (...a: any[]) => void) => void; removeListener?: (e: string, f: (...a: any[]) => void) => void }
 type WcProvider = Awaited<ReturnType<typeof import('@walletconnect/ethereum-provider').EthereumProvider.init>>
 export type WalletInfo = { uuid: string; name: string; icon: string; rdns: string; provider: EIP1193 }
-export type PrivyRdns = 'privy.embedded' | 'privy.external'
-export type PrivyRequest = { id: number; kind: 'login' | 'connect' | 'logout' }
+export type PrivyRequest = { id: number; kind: 'connect' | 'disconnect' }
 
 type Ctx = {
   wallets: WalletInfo[]
@@ -18,7 +17,6 @@ type Ctx = {
   active?: WalletInfo
   pickerOpen: boolean
   privyError: string
-  privyLogin?: () => void
   privyConnect?: () => void
   openPicker: () => void
   closePicker: () => void
@@ -34,7 +32,6 @@ const LS = 'stain.wallet'
 const LS_ADDRESS = 'stain.wallet.address'
 const PRIVY_ID = import.meta.env.VITE_PRIVY_APP_ID as string | undefined
 const Privy = lazy(() => import('./privy'))
-const oauthReturn = () => new URLSearchParams(location.search).has('privy_oauth_code')
 const WC_ID = import.meta.env.VITE_WC_PROJECT_ID as string | undefined
 export const WC_ICON = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#3B99FC"/><path d="M12.3 15.6c4.3-4.2 11.2-4.2 15.4 0l.5.5c.2.2.2.6 0 .8l-1.8 1.7c-.1.1-.3.1-.4 0l-.7-.7c-3-2.9-7.8-2.9-10.8 0l-.8.7c-.1.1-.3.1-.4 0l-1.8-1.7c-.2-.2-.2-.6 0-.8l.8-.5zm19.1 3.5 1.6 1.6c.2.2.2.6 0 .8l-7.2 7c-.2.2-.6.2-.8 0l-5.1-5c-.1-.1-.2-.1-.2 0l-5.1 5c-.2.2-.6.2-.8 0l-7.2-7c-.2-.2-.2-.6 0-.8l1.6-1.6c.2-.2.6-.2.8 0l5.1 5c.1.1.2.1.2 0l5.1-5c.2-.2.6-.2.8 0l5.1 5c.1.1.2.1.2 0l5.1-5c.2-.2.6-.2.8 0z" fill="#fff"/></svg>')
 
@@ -75,13 +72,9 @@ export function WalletProvider({ children }: { children: ReactNode }) {
   const [address, setAddress] = useState<Address>()
   const [chainId, setChainId] = useState<number>()
   const [pickerOpen, setPickerOpen] = useState(false)
-  // The Privy SDK is large, so it only loads on demand, for a returning Privy user, or to finish an OAuth redirect.
-  const [privyRestore] = useState<PrivyRdns | undefined>(() => {
-    if (oauthReturn()) return 'privy.embedded'
-    const last = localStorage.getItem(LS)
-    return last === 'privy.embedded' || last === 'privy.external' ? last : undefined
-  })
-  const [privyRestoreAddress] = useState(() => localStorage.getItem(LS_ADDRESS) ?? undefined)
+  // The Privy SDK is large, so it only loads on demand or for a returning Privy user.
+  const [privyRestoreAddress] = useState(() =>
+    localStorage.getItem(LS) === 'privy.external' ? localStorage.getItem(LS_ADDRESS) ?? undefined : undefined)
   const [privyRequest, setPrivyRequest] = useState<PrivyRequest>()
   const [privyError, setPrivyError] = useState('')
   const requestId = useRef(0)
@@ -196,7 +189,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
   const onPrivyError = useCallback((message: string) => { setPrivyError(message); setPickerOpen(true) }, [])
 
   const disconnect = useCallback(() => {
-    if (active?.rdns.startsWith('privy.')) askPrivy('logout')
+    if (active?.rdns === 'privy.external') askPrivy('disconnect')
     if (active?.rdns === 'walletconnect') getWc().then((p) => p.disconnect()).catch(() => {})
     setActive(undefined); setAddress(undefined); localStorage.removeItem(LS)
   }, [active, askPrivy])
@@ -230,7 +223,6 @@ export function WalletProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo(() => ({
     wallets, address, chainId, active, pickerOpen, privyError,
-    privyLogin: PRIVY_ID ? () => askPrivy('login') : undefined,
     privyConnect: PRIVY_ID ? () => askPrivy('connect') : undefined,
     openPicker: () => { setPrivyError(''); setPickerOpen(true) }, closePicker: () => setPickerOpen(false),
     connect, disconnect, send, sendOn, sign,
@@ -239,9 +231,9 @@ export function WalletProvider({ children }: { children: ReactNode }) {
   return (
     <WalletCtx.Provider value={value}>
       {children}
-      {PRIVY_ID && (privyRestore || privyRequest) && (
+      {PRIVY_ID && (privyRestoreAddress || privyRequest) && (
         <Suspense fallback={null}>
-          <Privy appId={PRIVY_ID} request={privyRequest} restore={privyRestore} restoreAddress={privyRestoreAddress} onWallet={onPrivyWallet} onError={onPrivyError} />
+          <Privy appId={PRIVY_ID} request={privyRequest} restoreAddress={privyRestoreAddress} onWallet={onPrivyWallet} onError={onPrivyError} />
         </Suspense>
       )}
     </WalletCtx.Provider>

@@ -187,7 +187,6 @@ a.tr:hover { background: #FBFAFE; }
 .wallet-item:hover { border-color: var(--accent); background: #FAF9FE; }
 .wallet-item img { border-radius: 8px; }
 .wallet-ph { width: 28px; height: 28px; border-radius: 8px; background: var(--soft); }
-.wallet-glyph { display: inline-grid; place-items: center; background: var(--accent); color: #fff; font-weight: 700; font-size: 15px; }
 .wallet-empty p { margin: 0 0 12px; color: var(--mid); }
 
 .footer { margin-top: 80px; padding: 0 0 26px; background: #fff; }

@@ -10,7 +10,7 @@ const INSTALL = [
 const Icon = ({ src }: { src: string }) => <img src={src} width={28} height={28} alt="" style={{ borderRadius: 8 }} />
 
 export function WalletModal() {
-  const { wallets: all, pickerOpen, closePicker, openPicker, connect, privyLogin, privyConnect, privyError } = useWallet()
+  const { wallets: all, pickerOpen, closePicker, openPicker, connect, privyConnect, privyError } = useWallet()
   const [err, setErr] = useState('')
   if (!pickerOpen) return null
   const wallets = all.filter((w) => w.rdns !== 'walletconnect')
@@ -29,23 +29,12 @@ export function WalletModal() {
       <small className="muted" style={{ marginLeft: 'auto' }}>QR / mobile</small>
     </button>
   )
-  const viaPrivy = (
-    <>
-      {privyLogin && (
-        <button className="wallet-item" onClick={privyLogin}>
-          <span className="wallet-ph wallet-glyph">@</span>
-          <span>Email or social login</span>
-          <small className="muted" style={{ marginLeft: 'auto' }}>No wallet needed</small>
-        </button>
-      )}
-      {!wc && privyConnect && (
-        <button className="wallet-item" onClick={privyConnect}>
-          <Icon src={WC_ICON} />
-          <span>Mobile wallet</span>
-          <small className="muted" style={{ marginLeft: 'auto' }}>QR / mobile</small>
-        </button>
-      )}
-    </>
+  const viaPrivy = !wc && privyConnect && (
+    <button className="wallet-item" onClick={privyConnect}>
+      <Icon src={WC_ICON} />
+      <span>Wallet Connect</span>
+      <small className="muted" style={{ marginLeft: 'auto' }}>QR / mobile</small>
+    </button>
   )
   const mobile = /Android|iPhone|iPad/i.test(navigator.userAgent)
   const url = location.href
@@ -77,7 +66,7 @@ export function WalletModal() {
           </div>
         ) : (
           <div className="wallet-empty">
-            {(wc || privyLogin) && <div className="wallet-list" style={{ marginBottom: 12 }}>{wc}{viaPrivy}</div>}
+            {(wc || privyConnect) && <div className="wallet-list" style={{ marginBottom: 12 }}>{wc}{viaPrivy}</div>}
             <p>{mobile ? 'Or open Stain inside your wallet app.' : 'No wallet extension found in this browser.'}</p>
             {mobile ? (
               <div className="wallet-list">
