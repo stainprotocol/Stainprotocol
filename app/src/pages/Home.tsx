@@ -2,14 +2,14 @@ import { Link } from 'react-router-dom'
 import { CountUp, HeroStain, Ticker, Words } from '../components/Motion'
 import { TokenIcon } from '../components/TokenIcon'
 import { TokenBar } from '../components/TokenBar'
-import { IS_LIVE, TOKENS } from '../config'
+import { IS_LIVE, SHOW_STAIN_TOKEN, TOKENS } from '../config'
 import { fmtCompactUsd, fmtPct, fmtPrice, fmtUsd } from '../lib/format'
 import { useProtocol } from '../lib/protocol'
 import { useTvl } from '../lib/tvl'
 import { FaqList } from './Faq'
 
 const ROADMAP = [
-  ['Live', 'Core', ['Earn USDT0 in Core and Stocks vaults', 'Borrow USDT0 against ETH, kBTC, kHYPE, S&P 500, Nasdaq 100 and NVIDIA', 'Leverage router', 'Swap & bridge to Ink', 'Mobile wallet support', '$STAIN token on Hookit']],
+  ['Live', 'Core', ['Earn USDT0 in Core and Stocks vaults', 'Borrow USDT0 against ETH, kBTC, kHYPE, S&P 500, Nasdaq 100 and NVIDIA', 'Leverage router', 'Swap & bridge to Ink', 'Mobile wallet support', ...(SHOW_STAIN_TOKEN ? ['$STAIN token on Hookit'] : [])]],
   ['Next', 'Liquidity', ['Automated liquidation bot', 'Vault rebalancing across all 5 markets', 'Seed USDT0 liquidity', 'WalletConnect']],
   ['Soon', 'Staking', ['$STAIN staking goes live', 'USDT0 rewards for stakers from protocol revenue']],
   ['Later', 'Growth', ['Higher vault caps as liquidity grows', 'More collateral markets on Ink', 'Independent audit of the liquidator and leverage router']],
@@ -34,7 +34,7 @@ export function Home() {
         <HeroStain />
       </section>
 
-      <TokenBar />
+      {SHOW_STAIN_TOKEN && <TokenBar />}
 
       <Ticker />
 

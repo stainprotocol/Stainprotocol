@@ -42,3 +42,4 @@ export const BOT_URL: string = import.meta.env.VITE_BOT_URL ?? ''
 
 export const STAIN_TOKEN: Address = '0x07c27fAD5CC6A6C1FA30eAa59E6eC3a60fa89578'
 export const STAIN_BUY_URL = `https://www.hookit.fun/token/${STAIN_TOKEN}`
+export const SHOW_STAIN_TOKEN = false
