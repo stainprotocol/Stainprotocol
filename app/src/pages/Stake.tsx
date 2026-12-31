@@ -136,8 +136,8 @@ export function Stake() {
         ) : (
           <div className="panel">
             <p className="eyebrow">Coming soon</p>
-            <h3>Staking opens when the {sym} token launches.</h3>
-            <p className="muted">The staking contract is written and tested. It goes live on Ink together with the token, and this page will read balances and rewards straight from it.</p>
+            <h3>{sym} is live. Staking is not open yet.</h3>
+            <p className="muted">The staking contract is written and tested. Once it is deployed on Ink, this page will read balances and rewards straight from it.</p>
           </div>
         )}
         <div className="panel">
